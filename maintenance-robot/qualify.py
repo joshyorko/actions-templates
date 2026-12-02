@@ -161,7 +161,7 @@ def serve(runtime, root, env, temp, name):
         port = sock.getsockname()[1]
     token = secrets.token_urlsafe(32)
     args = [runtime, "start", "--address", "127.0.0.1", "--port", str(port),
-            "--datadir", str(temp / "data"), "--api-key", token]
+            "--datadir", str(temp / "data"), f"--api-key={token}"]
     rpc = rpc_client(port, token)
     with tempfile.TemporaryFile() as log:
         proc = spawn(args, root, env, log, log)
