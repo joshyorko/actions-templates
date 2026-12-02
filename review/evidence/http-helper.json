@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-02",
+  "index": "https://pypi.org/pypi/actions-http-helper/json",
+  "latest": "1.0.3",
+  "requires_python": "<4.0,>=3.10",
+  "artifacts": [
+    {
+      "name": "actions_http_helper-1.0.3-py3-none-any.whl",
+      "sha256": "46ed7ce0e0d3e2e05456d937b5b24bc9dfa0d7d4b98f8119b9fdf00d4fa7e9f9"
+    },
+    {
+      "name": "actions_http_helper-1.0.3.tar.gz",
+      "sha256": "b8e4e8efb181d5748264f25f1803f47731cd4947fc015f009934d51cd7a78945"
+    }
+  ],
+  "status": "not directly declared in any of the audited manifests",
+  "observed_settlement_worker_http_distributions": [
+    [
+      "actions-http-helper",
+      "1.0.3"
+    ]
+  ]
+}

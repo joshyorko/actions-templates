@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Settlement Check</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; color: #192925; background: #faf9f5; font: 1rem/1.5 "Inter", system-ui, sans-serif }
+main { margin: auto; max-width: 60rem; padding: clamp(1rem,4vw,3rem) }
+h1, h2 { line-height: 1.15; margin: 0 0 .5rem }
+h1 { font: 500 clamp(2.1rem,6vw,3.8rem)/1.15 "Source Serif 4", Georgia, serif; letter-spacing: -.035em }
+form, section { border-top: 1px solid #b9c1b9; padding-top: 1rem; margin: 1.5rem 0 }
+p { margin: .45rem 0 }
+.inputs, dl { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit,minmax(min(16rem,100%),1fr)) }
+label { display: grid; font-weight: 650; gap: .4rem }
+textarea { width: 100%; resize: vertical; border: 1px solid #929f98; border-radius: .3rem; background: #fff; color: inherit; padding: .75rem; font: .9rem/1.5 "IBM Plex Mono", monospace }
+button { font: inherit; font-weight: 650; color: white; background: #205440; padding: .65rem 1rem; border: 0; border-radius: .35rem; margin-top: .75rem; cursor: pointer }
+button:disabled { opacity: .55; cursor: default }
+:focus-visible { outline: 3px solid #2855b2; outline-offset: 3px }
+dt { color: #425b51; font-size: .85rem }
+dd { margin: 0; font-size: 1.55rem; font-weight: 600 }
+#status { min-height: 1.5rem; color: #425b51 }
+#error { color: #8a2823; white-space: pre-wrap }
+.scroll { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; background: white; font-variant-numeric: tabular-nums }
+caption { text-align: left; font-weight: 650; padding-bottom: .5rem }
+th, td { padding: .6rem .7rem; text-align: right; border-bottom: 1px solid #dce1d9 }
+th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; overflow-wrap: anywhere }
+thead { background: #eef1e9 }
+</style>
+</head>
+<body>
+<main>
+<h1>Settlement Check</h1>
+<p>Compare expected payments with a settlement export. Each reference must occur once per CSV. Use signed USD amounts.</p>
+<form id="form">
+<div class="inputs">
+<label>Ledger CSV<textarea id="ledger" maxlength="64000" rows="6" required spellcheck="false">{{SAMPLE_LEDGER}}</textarea></label>
+<label>Settlement CSV<textarea id="settlement" maxlength="64000" rows="6" required spellcheck="false">{{SAMPLE_SETTLEMENT}}</textarea></label>
+</div>
+<button id="compare" disabled>Compare payments</button>
+<p id="status" role="status">Connecting to the MCP Apps host…</p><p id="error" role="alert"></p>
+</form>
+<section id="report" hidden aria-labelledby="heading">
+<h2 id="heading">Comparison</h2>
+<p id="matches"></p>
+<dl><div><dt>Ledger</dt><dd id="expected"></dd></div><div><dt>Settlement</dt><dd id="actual"></dd></div><div><dt>Settlement minus ledger</dt><dd id="variance"></dd></div></dl>
+<div class="scroll" id="differences" role="region" aria-label="Payment differences" tabindex="0">
+<table><caption>References to review</caption><thead><tr><th scope="col">Reference</th><th scope="col">Reason</th><th scope="col">Ledger</th><th scope="col">Settlement</th><th scope="col">Difference</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+</section>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const labels = {
+  amount_mismatch: "Amount differs",
+  missing_from_settlement: "Missing from settlement",
+  unexpected_in_settlement: "Only in settlement"
+};
+const formatter = new Intl.NumberFormat("en-US", {style:"currency", currency:"USD"});
+const money = cents => cents === null ? "Absent" : formatter.format(cents / 100);
+const pending = new Map();
+let nextId = 0;
+let hostOrigin;
+let connected = false;
+let edited = false;
+const protocolVersion = "2026-01-26";
+
+function post(message) {
+  const target = hostOrigin && hostOrigin !== "null" ? hostOrigin : "*";
+  window.parent.postMessage({jsonrpc:"2.0", ...message}, target);
+}
+
+function request(method, params) {
+  const id = ++nextId;
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      pending.delete(id);
+      reject(new Error("The host did not reply. Reopen the view or try the comparison again."));
+    }, 30000);
+    pending.set(id, {resolve, reject, timer});
+    post({id, method, params});
+  });
+}
+
+function showResult(result) {
+  const text = result.content?.find(item => item.type === "text")?.text;
+  if (result.isError) throw new Error(text || "Comparison failed. Check the CSV header and payment references.");
+  const report = result.structuredContent || (text && JSON.parse(text));
+  if (!Array.isArray(report?.exceptions)) throw new Error("The host returned an unreadable report.");
+  const count = report.exceptions.length;
+  el("heading").textContent = count ? count + (count === 1 ? " exception" : " exceptions") + " to review" : "Payments balance";
+  el("matches").textContent = report.matched_count + (report.matched_count === 1 ? " reference matches" : " references match") + " exactly.";
+  el("expected").textContent = money(report.ledger_total_cents);
+  el("actual").textContent = money(report.settlement_total_cents);
+  el("variance").textContent = money(report.difference_cents);
+  el("rows").replaceChildren();
+  for (const item of report.exceptions) {
+    const row = el("rows").insertRow();
+    const cells = [item.reference, labels[item.kind], money(item.ledger_cents), money(item.settlement_cents), money(item.difference_cents)];
+    for (const value of cells) row.insertCell().textContent = value;
+  }
+  el("differences").hidden = count === 0;
+  el("report").hidden = false;
+  el("error").textContent = "";
+  el("status").textContent = "Comparison complete. " + el("heading").textContent + ".";
+}
+
+function showError(error) {
+  el("report").hidden = true;
+  el("status").textContent = "";
+  el("error").textContent = error.message;
+}
+
+window.addEventListener("message", event => {
+  if (event.source !== window.parent || (hostOrigin !== undefined && event.origin !== hostOrigin)) return;
+  const msg = event.data;
+  if (msg?.jsonrpc !== "2.0") return;
+  const call = pending.get(msg.id);
+  if (call && ("result" in msg || "error" in msg)) {
+    hostOrigin = event.origin;
+    pending.delete(msg.id);
+    clearTimeout(call.timer);
+    if (msg.error) call.reject(new Error(msg.error.message));
+    else call.resolve(msg.result);
+  } else if (connected && !edited && msg.method === "ui/notifications/tool-input") {
+    const args = msg.params?.arguments || {};
+    if (typeof args.ledger_csv === "string") el("ledger").value = args.ledger_csv;
+    if (typeof args.settlement_csv === "string") el("settlement").value = args.settlement_csv;
+  } else if (connected && !edited && msg.method === "ui/notifications/tool-result") {
+    try { showResult(msg.params); } catch (e) { showError(e); }
+  }
+});
+
+el("form").addEventListener("input", () => {
+  edited = true;
+  el("report").hidden = true;
+  el("error").textContent = "";
+  el("status").textContent = "Inputs changed. Compare payments to update the report.";
+});
+el("form").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!connected || el("compare").disabled) return;
+  edited = true;
+  for (const id of ["compare", "ledger", "settlement"]) el(id).disabled = true;
+  el("report").hidden = true;
+  el("error").textContent = "";
+  el("status").textContent = "Comparing payments…";
+  try {
+    const result = await request("tools/call", {name:"reconcile_settlement", arguments:{
+      ledger_csv:el("ledger").value, settlement_csv:el("settlement").value
+    }});
+    showResult(result);
+  } catch (e) { showError(e); }
+  finally { for (const id of ["compare", "ledger", "settlement"]) el(id).disabled = false; }
+});
+
+async function connect() {
+  if (window.parent === window) throw new Error("Open this view in an MCP Apps client connected to the Settlement Check Runtime.");
+  const host = await request("ui/initialize", {protocolVersion, appInfo:{name:"Settlement Check", version:"0.1.0"}, appCapabilities:{}});
+  if (host.protocolVersion !== protocolVersion) throw new Error("This host could not negotiate the supported MCP Apps protocol.");
+  connected = true;
+  post({method:"ui/notifications/initialized"});
+  el("compare").disabled = !host.hostCapabilities?.serverTools;
+  el("status").textContent = el("compare").disabled ? "This host can display the report. Use its chat to compare another pair." : "Ready to compare.";
+  new ResizeObserver(() => post({method:"ui/notifications/size-changed",params:{height:Math.ceil(document.body.getBoundingClientRect().height)}})).observe(document.body);
+}
+connect().catch(showError);
+</script>
+</body>
+</html>

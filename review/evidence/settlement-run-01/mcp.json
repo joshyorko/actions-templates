@@ -1,0 +1,241 @@
+{
+  "client": "@modelcontextprotocol/client 2.0.0",
+  "tool": {
+    "name": "reconcile_settlement",
+    "description": "Find missing, unexpected and mismatched USD payments by reference. Omit both inputs for a synthetic example.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ledger_csv": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ledger Csv",
+          "description": "Expected payments with header reference,amount. Use one signed USD amount per unique reference.",
+          "default": null
+        },
+        "settlement_csv": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Settlement Csv",
+          "description": "Actual payments with the same header. Send both exports when comparing your own payments.",
+          "default": null
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "balanced",
+            "needs_review"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "currency": {
+          "const": "USD",
+          "title": "Currency",
+          "type": "string"
+        },
+        "matched_count": {
+          "title": "Matched Count",
+          "type": "integer"
+        },
+        "ledger_total_cents": {
+          "title": "Ledger Total Cents",
+          "type": "integer"
+        },
+        "settlement_total_cents": {
+          "title": "Settlement Total Cents",
+          "type": "integer"
+        },
+        "difference_cents": {
+          "title": "Difference Cents",
+          "type": "integer"
+        },
+        "exceptions": {
+          "items": {
+            "properties": {
+              "reference": {
+                "title": "Reference",
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "amount_mismatch",
+                  "missing_from_settlement",
+                  "unexpected_in_settlement"
+                ],
+                "title": "Kind",
+                "type": "string"
+              },
+              "ledger_cents": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Ledger Cents"
+              },
+              "settlement_cents": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Settlement Cents"
+              },
+              "difference_cents": {
+                "title": "Difference Cents",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "reference",
+              "kind",
+              "ledger_cents",
+              "settlement_cents",
+              "difference_cents"
+            ],
+            "title": "Difference",
+            "type": "object"
+          },
+          "title": "Exceptions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "currency",
+        "matched_count",
+        "ledger_total_cents",
+        "settlement_total_cents",
+        "difference_cents",
+        "exceptions"
+      ],
+      "title": "SettlementReport",
+      "description": "Totals, exact match count and sorted exceptions. Difference is settlement minus ledger, in integer cents."
+    },
+    "annotations": {
+      "title": "Compare a ledger with a settlement",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "ui": {
+        "resourceUri": "ui://settlement-check/report.html",
+        "visibility": [
+          "model",
+          "app"
+        ]
+      }
+    }
+  },
+  "resourceMime": "text/html;profile=mcp-app",
+  "unauthenticatedStatus": 403,
+  "calls": [
+    {
+      "arguments": {},
+      "response": {
+        "_meta": {
+          "ui": {
+            "resourceUri": "ui://settlement-check/report.html",
+            "visibility": [
+              "model",
+              "app"
+            ]
+          }
+        },
+        "content": [],
+        "structuredContent": {
+          "status": "needs_review",
+          "currency": "USD",
+          "matched_count": 2,
+          "ledger_total_cents": 22750,
+          "settlement_total_cents": 20600,
+          "difference_cents": -2150,
+          "exceptions": [
+            {
+              "reference": "INV-402",
+              "kind": "amount_mismatch",
+              "ledger_cents": 8450,
+              "settlement_cents": 8000,
+              "difference_cents": -450
+            },
+            {
+              "reference": "INV-403",
+              "kind": "missing_from_settlement",
+              "ledger_cents": 3500,
+              "settlement_cents": null,
+              "difference_cents": -3500
+            },
+            {
+              "reference": "INV-405",
+              "kind": "unexpected_in_settlement",
+              "ledger_cents": null,
+              "settlement_cents": 1800,
+              "difference_cents": 1800
+            }
+          ]
+        },
+        "isError": false
+      }
+    },
+    {
+      "arguments": {
+        "ledger_csv": "reference,amount\nP-12,9.99\nR-2,-1.23\nP-12,9.99",
+        "settlement_csv": "reference,amount\nP-12,9.99\nR-2,-1.23"
+      },
+      "rejected": "500: Ledger line 4: duplicate reference. Supply one row per reference."
+    },
+    {
+      "arguments": {
+        "ledger_csv": "reference,amount\nP-12,9.99\nR-2,-1.23",
+        "settlement_csv": "reference,amount\nP-12,9.99\nR-2,-1.23"
+      },
+      "response": {
+        "_meta": {
+          "ui": {
+            "resourceUri": "ui://settlement-check/report.html",
+            "visibility": [
+              "model",
+              "app"
+            ]
+          }
+        },
+        "content": [],
+        "structuredContent": {
+          "status": "balanced",
+          "currency": "USD",
+          "matched_count": 2,
+          "ledger_total_cents": 876,
+          "settlement_total_cents": 876,
+          "difference_cents": 0,
+          "exceptions": []
+        },
+        "isError": false
+      }
+    }
+  ]
+}

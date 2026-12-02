@@ -1,0 +1,9 @@
+                - textbox "Settlement CSV" [ref=t3-c53c05c4-g-f2e10] [box=628,245,424,156]: reference,amount INV-401,120.00 INV-402,84.50 INV-403,35.00 REF-404,-12.00
+            - button "Compare payments" [ref=t3-c53c05c4-g-f2e11] [cursor=pointer] [box=188,413,206,45]
+            - status [ref=t3-c53c05c4-g-f2e12] [box=188,465,864,24]: Comparison complete. Payments balance.
+            - alert [box=188,496,864,0]
+            - heading "Payments balance" [level=2] [ref=t3-c53c05c4-g-f2e57] [box=188,530,864,28]
+            - paragraph [ref=t3-c53c05c4-g-f2e15] [box=188,565,864,24]: 4 references match exactly.
+                - definition [ref=t3-c53c05c4-g-f2e19] [box=188,626,277,37]: $227.50
+                - definition [ref=t3-c53c05c4-g-f2e22] [box=481,626,277,37]: $227.50
+                - definition [ref=t3-c53c05c4-g-f2e25] [box=775,626,277,37]: $0.00

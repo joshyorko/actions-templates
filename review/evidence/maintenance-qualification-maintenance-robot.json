@@ -1,0 +1,51 @@
+{
+  "platform": "linux-64",
+  "rcc": {
+    "sha256": "b771816ae1f051528867ea4f9ee4fbdc1f47220203b79f083e7b7dc2e22fb72b",
+    "version": "v18.20.0"
+  },
+  "results": [
+    {
+      "checks": {
+        "cold": {
+          "assertions": [
+            "RCC-resolved planner produced an audit"
+          ],
+          "seconds_to_result": 18.191
+        },
+        "dev_tests": "passed",
+        "warm": {
+          "assertions": [
+            "RCC-resolved planner produced an audit"
+          ],
+          "seconds_to_result": 0.68
+        }
+      },
+      "manifest": "maintenance-robot/conda.yaml",
+      "resolved": {
+        "runtime": {
+          "conda": {},
+          "python": "3.12.12",
+          "python_distributions": {
+            "packaging": "26.4",
+            "pip": "25.3",
+            "pyyaml": "6.0.4"
+          }
+        }
+      },
+      "sha256": "d08e76bc80897862906710c50fe9bab86d355174096cb36f8c2809eb11cbbedb",
+      "status": "passed",
+      "validated_pins": {
+        "runtime/packaging": "26.4",
+        "runtime/python": "3.12.12",
+        "runtime/pyyaml": "6.0.4"
+      }
+    }
+  ],
+  "runtime": {
+    "sha256": "8d92cd36788f1a434ae31cb590bf26462f0391ca99838bef8c685f7e1d9f7cba",
+    "version": "1.2.0"
+  },
+  "schema_version": 1,
+  "status": "passed"
+}

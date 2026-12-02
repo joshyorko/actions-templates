@@ -1,0 +1,23 @@
+{
+  "platform": "linux-64",
+  "rcc": {
+    "sha256": "b771816ae1f051528867ea4f9ee4fbdc1f47220203b79f083e7b7dc2e22fb72b",
+    "version": "v18.20.0"
+  },
+  "results": [
+    {
+      "blocker": "Runtime exited before discovery",
+      "checks": {},
+      "manifest": "mcp-v2-showcase/package.yaml",
+      "resolved": {},
+      "sha256": "c3f64b442ed60673191a9c36bd077d412562288c4c738b8e85be648bac90ee58",
+      "status": "blocked"
+    }
+  ],
+  "runtime": {
+    "sha256": "8d92cd36788f1a434ae31cb590bf26462f0391ca99838bef8c685f7e1d9f7cba",
+    "version": "1.2.0"
+  },
+  "schema_version": 1,
+  "status": "blocked"
+}

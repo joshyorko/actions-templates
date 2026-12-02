@@ -1,0 +1,59 @@
+name: Verify applications and independent archives
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - {runner: ubuntu-24.04, target: linux-64}
+          - {runner: ubuntu-24.04-arm, target: linux-aarch64}
+          - {runner: windows-2022, target: win-64}
+          - {runner: macos-15, target: osx-arm64}
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: 100
+    steps:
+      - if: runner.os == 'Windows'
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - run: python .github/workflows/maintenance/ci.py install ${{ matrix.target }}
+      - run: rcc run -r maintenance-robot/robot.yaml -t sdk-gate --silent
+      - run: rcc run -r maintenance-robot/robot.yaml -t test --silent
+      - name: Exercise every admitted application at its declared pins
+        run: |
+          rcc task script -r maintenance-robot/robot.yaml --silent -- python "$GITHUB_WORKSPACE/maintenance-robot/verify_all.py" "$RUNNER_TEMP/native.json"
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: joshyorko/actions
+          ref: 9ac8bc591422e12a3a6e583cbac07a12b09e387a
+          path: .released-runtime
+          sparse-checkout: templates/packaging/build_embedded_bundle.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Build and exercise independently versioned archives
+        run: |
+          git -C .released-runtime cat-file blob 9ac8bc591422e12a3a6e583cbac07a12b09e387a:templates/packaging/build_embedded_bundle.py > "$RUNNER_TEMP/build_embedded_bundle.py"
+          rcc task script -r maintenance-robot/robot.yaml --silent -- python "$GITHUB_WORKSPACE/distribution/acceptance.py" "$RUNNER_TEMP/build_embedded_bundle.py" "$RUNNER_TEMP/applications"
+      - if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qualification-diagnostics-${{ matrix.target }}
+          path: ${{ runner.temp }}/native.json
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: reviewed-applications-${{ matrix.target }}
+          path: |
+            ${{ runner.temp }}/applications
+            ${{ runner.temp }}/native.json
+          if-no-files-found: error

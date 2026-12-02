@@ -1,0 +1,25 @@
+{
+  "scope": "template source and generated Canvas resource only",
+  "artifact_access": {
+    "state": "blocked-by-missing-authorized-binding",
+    "existing_runtime_routes": [
+      "GET /api/runs/{run_id}/artifacts",
+      "GET /api/runs/{run_id}/artifacts/text-content?artifact_names=...",
+      "GET /api/runs/{run_id}/artifacts/binary-content?artifact_name=..."
+    ],
+    "gap": "Runtime routes resolve content through a run ID plus artifact_names or artifact_name; the Canvas MCP View has no caller-owned Workspace/application/revision binding resolver to authorize a selected artifact.",
+    "template_behavior": "No artifact handle, fetch, status, or success claim is emitted."
+  },
+  "successful_search_shape": {
+    "state": "partial",
+    "artifact": null,
+    "shared_success_schema": "not-satisfied",
+    "reason": "The shared QueryResults Success schema requires a non-null Artifact.handle; this template has no authorized artifact resolver."
+  },
+  "core_dependency": {
+    "declared_version": "1.1.1",
+    "state": "linux-worker-verified",
+    "required_gate": "Validate the intended browser client and an authorized artifact binding separately.",
+    "evidence_limit": "The qualified Linux worker returned two matching records and the expected App resource digest."
+  }
+}

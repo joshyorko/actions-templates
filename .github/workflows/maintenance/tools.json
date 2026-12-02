@@ -1,0 +1,18 @@
+{
+  "linux-64": {
+    "rcc": ["rcc-linux64", "b771816ae1f051528867ea4f9ee4fbdc1f47220203b79f083e7b7dc2e22fb72b"],
+    "action-server": ["actions-runtime-1.2.0-linux64", "8d92cd36788f1a434ae31cb590bf26462f0391ca99838bef8c685f7e1d9f7cba"]
+  },
+  "linux-aarch64": {
+    "rcc": ["rcc-linuxarm64", "e76be5c1aeb6b060da698c08ac4dad1e42abec5eb5593eba6b535c7fabbd8406"],
+    "action-server": ["actions-runtime-1.2.0-linuxarm64", "d46f6a08aad93cecf4af717898f18732f8eeea8f2adcfc61236d7ae25e772478"]
+  },
+  "osx-arm64": {
+    "rcc": ["rcc-macosarm64", "850dc39e16694c77c1cf26c5fd40c039f05a6ecf7b58335a2c4738f6d7c201a0"],
+    "action-server": ["actions-runtime-1.2.0-macos-arm64", "c8fad6fa83e9c1659434eae1f684d21156c1f8e2c57a194e14df3c292e989456"]
+  },
+  "win-64": {
+    "rcc": ["rcc-windows64.exe", "6ea8c679c5e947134e4962e580c9e17d53bbfb92ba31ba6e864954d5900deb90"],
+    "action-server": ["actions-runtime-1.2.0-windows64.exe", "f0c492dbcc2153b9486e3a7992acec698820ab50cd923dc75bff2f4629c79435"]
+  }
+}

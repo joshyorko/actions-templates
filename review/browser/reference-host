@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if [[ $# != 3 ]]; then
+  echo 'Usage: reference-host RELEASE_SOURCE EMPTY_SCRATCH http://127.0.0.1:PORT/mcp' >&2
+  exit 2
+fi
+src=$(realpath "$1")
+scratch=$(realpath "$2")
+endpoint=$3
+[[ $endpoint =~ ^http://127[.]0[.]0[.]1:[0-9]+/mcp$ ]]
+[[ -d $scratch && -z $(ls -A "$scratch") ]]
+commit=82221c0c8ce7661efa6771c9d461511b1650495f
+release=9ac8bc591422e12a3a6e583cbac07a12b09e387a
+folder=docs/program/evidence/actions-next-327/storage-resume-20261025
+# Read the release object even if the provided checkout is on a different branch.
+git -C "$src" archive "$release" "$folder/browser-handoff" "$folder/a44-managed-host" |
+  tar -xf - -C "$scratch"
+release_files="$scratch/$folder"
+curl --fail --silent --show-error --location "https://codeload.github.com/modelcontextprotocol/ext-apps/tar.gz/$commit" -o "$scratch/source.tar.gz"
+cd "$scratch"
+echo '45bf48731a0fb23de541db12e6c3c7ed35fa52e55c8adbecea0b7cec95187733  source.tar.gz' | sha256sum --check
+tar -xzf source.tar.gz --strip-components=2 "ext-apps-$commit/examples/basic-host"
+cd basic-host
+python3 - "$release_files/browser-handoff/host-source-identity.json" <<'PY'
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+for name, digest in json.loads(Path(sys.argv[1]).read_text())['files'].items():
+    if hashlib.sha256(Path(name).read_bytes()).hexdigest() != digest:
+        raise SystemExit(f'Unexpected upstream source: {name}')
+PY
+cp "$release_files/browser-handoff/host-package.json" package.json
+cp "$release_files/browser-handoff/host-package-lock.json" package-lock.json
+python3 "$release_files/a44-managed-host/apply-host-adapter.py" "$PWD"
+npm ci --cache "$scratch/npm-cache" --no-audit --no-fund
+npm run build
+SERVERS=$(python3 -c 'import sys,json;print(json.dumps([sys.argv[1]]))' "$endpoint")
+export SERVERS
+exec ./node_modules/.bin/tsx serve.ts

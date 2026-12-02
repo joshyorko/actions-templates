@@ -1,0 +1,19 @@
+{
+  "platforms": ["linux-64", "linux-aarch64", "win-64", "osx-arm64"],
+  "rcc_version": "18.20.0",
+  "provider_defaults": {"uv-runtime": "0.9.26", "uv": "0.9.26", "pip": "25.0.1", "rattler": "0.1.0", "micromamba": "2.10.0"},
+  "manifests": [
+    "applications/csv-import-preflight/package.yaml", "advanced/package.yaml", "basic/package.yaml", "minimal/package.yaml",
+    "canvas-query/package.yaml", "mcp-v2-showcase/package.yaml",
+    "rattler-uv/package.yaml", "uv-native/package.yaml",
+    "workflow-producer-consumer/package.yaml",
+    "review/prototype/settlement-check/package.yaml", "maintenance-robot/conda.yaml"
+  ],
+  "groups": {
+    "actions-sdk": ["actions-core", "actions-http-helper", "actions-work-items"],
+    "python-env": ["python", "uv", "zlib"],
+    "analysis": ["mypy", "types-requests", "ruff", "pytest"],
+    "network": ["requests"],
+    "maintenance": ["pyyaml", "packaging"]
+  }
+}

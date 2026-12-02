@@ -1,0 +1,13 @@
+---
+title: "Review one flagged invoice"
+---
+stateDiagram-v2
+  s0: Awaiting review
+  s1: Confirmed for export
+  s2: Returned for correction
+  s3: Export receipt available
+  [*] --> s0
+  s0 --> s1: reviewer confirms current revision
+  s0 --> s2: reviewer requests a correction
+  s1 --> s3: generate export receipt
+  s2 --> s0: submit corrected invoice

@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "packager_sha256": "c542c3a26221dabd86e0b6aff0aa8a784dfb0c240350bf289987be4ce0f40eed",
+  "templates": {
+    "uv-native": {
+      "sha256": "88a8f0214e43d0550f0b5c4d3002dce5aa5aec4555287c81f2445ed80c629218",
+      "files": 4
+    }
+  },
+  "bundle_sha256": "af391c5a01e92b0ee5f6ff9fbcdc2422811fe7118194e5d4a9ea76d211579f58"
+}

@@ -1,0 +1,1585 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-02",
+  "platforms": [
+    "linux-64",
+    "linux-aarch64",
+    "win-64",
+    "osx-arm64"
+  ],
+  "inventory": [
+    {
+      "manifest": "advanced/package.yaml",
+      "section": "dependencies",
+      "provider": "conda-forge",
+      "package": "python",
+      "group": "python-env",
+      "operator": "=",
+      "declared": "3.12.16",
+      "qualified_pin": null,
+      "candidate": "3.12.16",
+      "latest_stable": "3.15.2",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/python",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "advanced/package.yaml",
+      "section": "dependencies",
+      "provider": "conda-forge",
+      "package": "uv",
+      "group": "python-env",
+      "operator": "=",
+      "declared": "0.8.24",
+      "qualified_pin": null,
+      "candidate": "0.8.24",
+      "latest_stable": "0.13.11",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/uv",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "advanced/package.yaml",
+      "section": "dependencies",
+      "provider": "pypi",
+      "package": "actions-core",
+      "group": "actions-sdk",
+      "operator": "=",
+      "declared": "1.1.1",
+      "qualified_pin": null,
+      "candidate": "1.1.1",
+      "latest_stable": "1.1.1",
+      "status": "current",
+      "index": "https://pypi.org/pypi/actions-core/json",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family"
+    },
+    {
+      "manifest": "advanced/package.yaml",
+      "section": "dependencies",
+      "provider": "pypi",
+      "package": "requests",
+      "group": "network",
+      "operator": "=",
+      "declared": "2.34.2",
+      "qualified_pin": null,
+      "candidate": "2.34.2",
+      "latest_stable": "2.34.2",
+      "status": "current",
+      "index": "https://pypi.org/pypi/requests/json",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family"
+    },
+    {
+      "manifest": "advanced/package.yaml",
+      "section": "dev-dependencies",
+      "provider": "conda-forge",
+      "package": "pytest",
+      "group": "analysis",
+      "operator": "=",
+      "declared": "8.4.2",
+      "qualified_pin": null,
+      "candidate": "8.4.2",
+      "latest_stable": "9.2.0",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/pytest",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "advanced/package.yaml",
+      "section": "dev-dependencies",
+      "provider": "conda-forge",
+      "package": "types-requests",
+      "group": "analysis",
+      "operator": "=",
+      "declared": "2.33.0.20261030",
+      "qualified_pin": null,
+      "candidate": "2.33.0.20261030",
+      "latest_stable": "2.33.0.20261030",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/types-requests",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family"
+    },
+    {
+      "manifest": "advanced/package.yaml",
+      "section": "dev-dependencies",
+      "provider": "conda-forge",
+      "package": "ruff",
+      "group": "analysis",
+      "operator": "=",
+      "declared": "0.14.14",
+      "qualified_pin": null,
+      "candidate": "0.14.14",
+      "latest_stable": "0.17.6",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/ruff",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "advanced/package.yaml",
+      "section": "dev-dependencies",
+      "provider": "conda-forge",
+      "package": "mypy",
+      "group": "analysis",
+      "operator": "=",
+      "declared": "1.20.2",
+      "qualified_pin": null,
+      "candidate": "1.20.2",
+      "latest_stable": "2.4.1",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/mypy",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "applications/csv-import-preflight/package.yaml",
+      "section": "dependencies",
+      "provider": "uv-runtime",
+      "package": "python",
+      "group": "python-env",
+      "operator": "=",
+      "declared": "3.12.12",
+      "qualified_pin": null,
+      "candidate": "3.12.12",
+      "latest_stable": "3.14.2",
+      "status": "current",
+      "index": "https://raw.githubusercontent.com/astral-sh/uv/0.9.26/crates/uv-python/download-metadata.json",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "applications/csv-import-preflight/package.yaml",
+      "section": "dependencies",
+      "provider": "pypi",
+      "package": "actions-core",
+      "group": "actions-sdk",
+      "operator": "==",
+      "declared": "1.1.1",
+      "qualified_pin": null,
+      "candidate": "1.1.1",
+      "latest_stable": "1.1.1",
+      "status": "current",
+      "index": "https://pypi.org/pypi/actions-core/json",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family"
+    },
+    {
+      "manifest": "basic/package.yaml",
+      "section": "dependencies",
+      "provider": "conda-forge",
+      "package": "python",
+      "group": "python-env",
+      "operator": "=",
+      "declared": "3.12.16",
+      "qualified_pin": null,
+      "candidate": "3.12.16",
+      "latest_stable": "3.15.2",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/python",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "basic/package.yaml",
+      "section": "dependencies",
+      "provider": "conda-forge",
+      "package": "uv",
+      "group": "python-env",
+      "operator": "=",
+      "declared": "0.8.24",
+      "qualified_pin": null,
+      "candidate": "0.8.24",
+      "latest_stable": "0.13.11",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/uv",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "basic/package.yaml",
+      "section": "dependencies",
+      "provider": "pypi",
+      "package": "actions-core",
+      "group": "actions-sdk",
+      "operator": "=",
+      "declared": "1.1.1",
+      "qualified_pin": null,
+      "candidate": "1.1.1",
+      "latest_stable": "1.1.1",
+      "status": "current",
+      "index": "https://pypi.org/pypi/actions-core/json",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family"
+    },
+    {
+      "manifest": "basic/package.yaml",
+      "section": "dev-dependencies",
+      "provider": "conda-forge",
+      "package": "pytest",
+      "group": "analysis",
+      "operator": "=",
+      "declared": "8.4.2",
+      "qualified_pin": null,
+      "candidate": "8.4.2",
+      "latest_stable": "9.2.0",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/pytest",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "basic/package.yaml",
+      "section": "dev-dependencies",
+      "provider": "conda-forge",
+      "package": "ruff",
+      "group": "analysis",
+      "operator": "=",
+      "declared": "0.14.14",
+      "qualified_pin": null,
+      "candidate": "0.14.14",
+      "latest_stable": "0.17.6",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/ruff",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "basic/package.yaml",
+      "section": "dev-dependencies",
+      "provider": "conda-forge",
+      "package": "mypy",
+      "group": "analysis",
+      "operator": "=",
+      "declared": "1.20.2",
+      "qualified_pin": null,
+      "candidate": "1.20.2",
+      "latest_stable": "2.4.1",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/mypy",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "canvas-query/package.yaml",
+      "section": "dependencies",
+      "provider": "conda-forge",
+      "package": "python",
+      "group": "python-env",
+      "operator": "=",
+      "declared": "3.12.16",
+      "qualified_pin": null,
+      "candidate": "3.12.16",
+      "latest_stable": "3.15.2",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/python",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "canvas-query/package.yaml",
+      "section": "dependencies",
+      "provider": "conda-forge",
+      "package": "uv",
+      "group": "python-env",
+      "operator": "=",
+      "declared": "0.9.30",
+      "qualified_pin": null,
+      "candidate": "0.9.30",
+      "latest_stable": "0.13.11",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/uv",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "canvas-query/package.yaml",
+      "section": "dependencies",
+      "provider": "pypi",
+      "package": "actions-core",
+      "group": "actions-sdk",
+      "operator": "=",
+      "declared": "1.1.1",
+      "qualified_pin": null,
+      "candidate": "1.1.1",
+      "latest_stable": "1.1.1",
+      "status": "current",
+      "index": "https://pypi.org/pypi/actions-core/json",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family"
+    },
+    {
+      "manifest": "canvas-query/package.yaml",
+      "section": "dev-dependencies",
+      "provider": "conda-forge",
+      "package": "pytest",
+      "group": "analysis",
+      "operator": "=",
+      "declared": "8.4.2",
+      "qualified_pin": null,
+      "candidate": "8.4.2",
+      "latest_stable": "9.2.0",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/pytest",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "canvas-query/package.yaml",
+      "section": "dev-dependencies",
+      "provider": "conda-forge",
+      "package": "ruff",
+      "group": "analysis",
+      "operator": "=",
+      "declared": "0.14.14",
+      "qualified_pin": null,
+      "candidate": "0.14.14",
+      "latest_stable": "0.17.6",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/ruff",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "maintenance-robot/conda.yaml",
+      "section": "dependencies",
+      "provider": "uv-runtime",
+      "package": "python",
+      "group": "python-env",
+      "operator": "=",
+      "declared": "3.12.12",
+      "qualified_pin": null,
+      "candidate": "3.12.12",
+      "latest_stable": "3.14.2",
+      "status": "current",
+      "index": "https://raw.githubusercontent.com/astral-sh/uv/0.9.26/crates/uv-python/download-metadata.json",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "maintenance-robot/conda.yaml",
+      "section": "dependencies",
+      "provider": "pypi",
+      "package": "pyyaml",
+      "group": "maintenance",
+      "operator": "==",
+      "declared": "6.0.4",
+      "qualified_pin": null,
+      "candidate": "6.0.4",
+      "latest_stable": "6.0.4",
+      "status": "current",
+      "index": "https://pypi.org/pypi/pyyaml/json",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family"
+    },
+    {
+      "manifest": "maintenance-robot/conda.yaml",
+      "section": "dependencies",
+      "provider": "pypi",
+      "package": "packaging",
+      "group": "maintenance",
+      "operator": "==",
+      "declared": "26.4",
+      "qualified_pin": null,
+      "candidate": "26.4",
+      "latest_stable": "26.4",
+      "status": "current",
+      "index": "https://pypi.org/pypi/packaging/json",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family"
+    },
+    {
+      "manifest": "mcp-v2-showcase/package.yaml",
+      "section": "dependencies",
+      "provider": "conda-forge",
+      "package": "python",
+      "group": "python-env",
+      "operator": "=",
+      "declared": "3.12.16",
+      "qualified_pin": null,
+      "candidate": "3.12.16",
+      "latest_stable": "3.15.2",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/python",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "mcp-v2-showcase/package.yaml",
+      "section": "dependencies",
+      "provider": "conda-forge",
+      "package": "uv",
+      "group": "python-env",
+      "operator": "=",
+      "declared": "0.8.24",
+      "qualified_pin": null,
+      "candidate": "0.8.24",
+      "latest_stable": "0.13.11",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/uv",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "mcp-v2-showcase/package.yaml",
+      "section": "dependencies",
+      "provider": "pypi",
+      "package": "actions-core",
+      "group": "actions-sdk",
+      "operator": "=",
+      "declared": "1.1.1",
+      "qualified_pin": null,
+      "candidate": "1.1.1",
+      "latest_stable": "1.1.1",
+      "status": "current",
+      "index": "https://pypi.org/pypi/actions-core/json",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family"
+    },
+    {
+      "manifest": "mcp-v2-showcase/package.yaml",
+      "section": "dev-dependencies",
+      "provider": "conda-forge",
+      "package": "pytest",
+      "group": "analysis",
+      "operator": "=",
+      "declared": "8.4.2",
+      "qualified_pin": null,
+      "candidate": "8.4.2",
+      "latest_stable": "9.2.0",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/pytest",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "mcp-v2-showcase/package.yaml",
+      "section": "dev-dependencies",
+      "provider": "conda-forge",
+      "package": "ruff",
+      "group": "analysis",
+      "operator": "=",
+      "declared": "0.14.14",
+      "qualified_pin": null,
+      "candidate": "0.14.14",
+      "latest_stable": "0.17.6",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/ruff",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "minimal/package.yaml",
+      "section": "dependencies",
+      "provider": "conda-forge",
+      "package": "python",
+      "group": "python-env",
+      "operator": "=",
+      "declared": "3.12.16",
+      "qualified_pin": null,
+      "candidate": "3.12.16",
+      "latest_stable": "3.15.2",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/python",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "minimal/package.yaml",
+      "section": "dependencies",
+      "provider": "conda-forge",
+      "package": "uv",
+      "group": "python-env",
+      "operator": "=",
+      "declared": "0.8.24",
+      "qualified_pin": null,
+      "candidate": "0.8.24",
+      "latest_stable": "0.13.11",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/uv",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "minimal/package.yaml",
+      "section": "dependencies",
+      "provider": "pypi",
+      "package": "actions-core",
+      "group": "actions-sdk",
+      "operator": "=",
+      "declared": "1.1.1",
+      "qualified_pin": null,
+      "candidate": "1.1.1",
+      "latest_stable": "1.1.1",
+      "status": "current",
+      "index": "https://pypi.org/pypi/actions-core/json",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family"
+    },
+    {
+      "manifest": "minimal/package.yaml",
+      "section": "dev-dependencies",
+      "provider": "conda-forge",
+      "package": "pytest",
+      "group": "analysis",
+      "operator": "=",
+      "declared": "8.4.2",
+      "qualified_pin": null,
+      "candidate": "8.4.2",
+      "latest_stable": "9.2.0",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/pytest",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "minimal/package.yaml",
+      "section": "dev-dependencies",
+      "provider": "conda-forge",
+      "package": "types-requests",
+      "group": "analysis",
+      "operator": "=",
+      "declared": "2.33.0.20261030",
+      "qualified_pin": null,
+      "candidate": "2.33.0.20261030",
+      "latest_stable": "2.33.0.20261030",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/types-requests",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family"
+    },
+    {
+      "manifest": "minimal/package.yaml",
+      "section": "dev-dependencies",
+      "provider": "conda-forge",
+      "package": "ruff",
+      "group": "analysis",
+      "operator": "=",
+      "declared": "0.14.14",
+      "qualified_pin": null,
+      "candidate": "0.14.14",
+      "latest_stable": "0.17.6",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/ruff",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "minimal/package.yaml",
+      "section": "dev-dependencies",
+      "provider": "conda-forge",
+      "package": "mypy",
+      "group": "analysis",
+      "operator": "=",
+      "declared": "1.20.2",
+      "qualified_pin": null,
+      "candidate": "1.20.2",
+      "latest_stable": "2.4.1",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/mypy",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "rattler-uv/package.yaml",
+      "section": "rcc.layers[0].rattler",
+      "provider": "conda-forge",
+      "package": "python",
+      "group": "python-env",
+      "operator": "=",
+      "declared": "3.12.16",
+      "qualified_pin": null,
+      "candidate": "3.12.16",
+      "latest_stable": "3.15.2",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/python",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "rattler-uv/package.yaml",
+      "section": "rcc.layers[0].rattler",
+      "provider": "conda-forge",
+      "package": "zlib",
+      "group": "python-env",
+      "operator": "=",
+      "declared": "1.3.2",
+      "qualified_pin": null,
+      "candidate": "1.3.2",
+      "latest_stable": "1.3.2",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/zlib",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family"
+    },
+    {
+      "manifest": "rattler-uv/package.yaml",
+      "section": "rcc.layers[1].uv",
+      "provider": "pypi",
+      "package": "actions-core",
+      "group": "actions-sdk",
+      "operator": "==",
+      "declared": "1.1.1",
+      "qualified_pin": null,
+      "candidate": "1.1.1",
+      "latest_stable": "1.1.1",
+      "status": "current",
+      "index": "https://pypi.org/pypi/actions-core/json",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family"
+    },
+    {
+      "manifest": "review/prototype/settlement-check/package.yaml",
+      "section": "dependencies",
+      "provider": "uv-runtime",
+      "package": "python",
+      "group": "python-env",
+      "operator": "=",
+      "declared": "3.12.12",
+      "qualified_pin": null,
+      "candidate": "3.12.12",
+      "latest_stable": "3.14.2",
+      "status": "current",
+      "index": "https://raw.githubusercontent.com/astral-sh/uv/0.9.26/crates/uv-python/download-metadata.json",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "review/prototype/settlement-check/package.yaml",
+      "section": "dependencies",
+      "provider": "pypi",
+      "package": "actions-core",
+      "group": "actions-sdk",
+      "operator": "==",
+      "declared": "1.1.1",
+      "qualified_pin": null,
+      "candidate": "1.1.1",
+      "latest_stable": "1.1.1",
+      "status": "current",
+      "index": "https://pypi.org/pypi/actions-core/json",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family"
+    },
+    {
+      "manifest": "uv-native/package.yaml",
+      "section": "rcc.layers[0].uv-runtime",
+      "provider": "uv-runtime",
+      "package": "python",
+      "group": "python-env",
+      "operator": "=",
+      "declared": "3.12.12",
+      "qualified_pin": null,
+      "candidate": "3.12.12",
+      "latest_stable": "3.14.2",
+      "status": "current",
+      "index": "https://raw.githubusercontent.com/astral-sh/uv/0.9.26/crates/uv-python/download-metadata.json",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "uv-native/package.yaml",
+      "section": "rcc.layers[1].uv",
+      "provider": "pypi",
+      "package": "actions-core",
+      "group": "actions-sdk",
+      "operator": "==",
+      "declared": "1.1.1",
+      "qualified_pin": null,
+      "candidate": "1.1.1",
+      "latest_stable": "1.1.1",
+      "status": "current",
+      "index": "https://pypi.org/pypi/actions-core/json",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family"
+    },
+    {
+      "manifest": "workflow-producer-consumer/package.yaml",
+      "section": "dependencies",
+      "provider": "conda-forge",
+      "package": "python",
+      "group": "python-env",
+      "operator": "=",
+      "declared": "3.12.16",
+      "qualified_pin": null,
+      "candidate": "3.12.16",
+      "latest_stable": "3.15.2",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/python",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "workflow-producer-consumer/package.yaml",
+      "section": "dependencies",
+      "provider": "conda-forge",
+      "package": "uv",
+      "group": "python-env",
+      "operator": "=",
+      "declared": "0.8.24",
+      "qualified_pin": null,
+      "candidate": "0.8.24",
+      "latest_stable": "0.13.11",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/uv",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "workflow-producer-consumer/package.yaml",
+      "section": "dependencies",
+      "provider": "pypi",
+      "package": "actions-core",
+      "group": "actions-sdk",
+      "operator": "=",
+      "declared": "1.1.1",
+      "qualified_pin": null,
+      "candidate": "1.1.1",
+      "latest_stable": "1.1.1",
+      "status": "current",
+      "index": "https://pypi.org/pypi/actions-core/json",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family"
+    },
+    {
+      "manifest": "workflow-producer-consumer/package.yaml",
+      "section": "dependencies",
+      "provider": "pypi",
+      "package": "actions-work-items",
+      "group": "actions-sdk",
+      "operator": "=",
+      "declared": "0.5.0",
+      "qualified_pin": null,
+      "candidate": "0.5.0",
+      "latest_stable": "0.5.0",
+      "status": "current",
+      "index": "https://pypi.org/pypi/actions-work-items/json",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family"
+    },
+    {
+      "manifest": "workflow-producer-consumer/package.yaml",
+      "section": "dependencies",
+      "provider": "pypi",
+      "package": "requests",
+      "group": "network",
+      "operator": ">=",
+      "declared": "2.31.0",
+      "qualified_pin": null,
+      "candidate": null,
+      "latest_stable": "2.34.2",
+      "status": "constraint-preserved",
+      "index": "https://pypi.org/pypi/requests/json",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "latest_satisfying": "2.34.2",
+      "reason": "range remains owned by the manifest"
+    },
+    {
+      "manifest": "workflow-producer-consumer/package.yaml",
+      "section": "dev-dependencies",
+      "provider": "conda-forge",
+      "package": "pytest",
+      "group": "analysis",
+      "operator": "=",
+      "declared": "8.4.2",
+      "qualified_pin": null,
+      "candidate": "8.4.2",
+      "latest_stable": "9.2.0",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/pytest",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    },
+    {
+      "manifest": "workflow-producer-consumer/package.yaml",
+      "section": "dev-dependencies",
+      "provider": "conda-forge",
+      "package": "ruff",
+      "group": "analysis",
+      "operator": "=",
+      "declared": "0.14.14",
+      "qualified_pin": null,
+      "candidate": "0.14.14",
+      "latest_stable": "0.17.6",
+      "status": "current",
+      "index": "https://api.anaconda.org/package/conda-forge/ruff",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family",
+      "selection_policy": "preserve major, Python minor, and pre-1.0 minor; require four native artifact sets"
+    }
+  ],
+  "manifests": {
+    "advanced/package.yaml": {
+      "source_sha256": "c4bcfcf473a80b12f48e9a46a2a5e50d3048a4f7a5d60892f02e5a6cd7902268",
+      "candidate_sha256": "c4bcfcf473a80b12f48e9a46a2a5e50d3048a4f7a5d60892f02e5a6cd7902268"
+    },
+    "applications/csv-import-preflight/package.yaml": {
+      "source_sha256": "aed5d3910c478fbf27ee1f287d20f62455e31477e9be9b17cc8e305d3ae3f025",
+      "candidate_sha256": "aed5d3910c478fbf27ee1f287d20f62455e31477e9be9b17cc8e305d3ae3f025"
+    },
+    "basic/package.yaml": {
+      "source_sha256": "9d0744e1f10afcc246fbae4b09d2a2903054f3b6f4dbaf6ec8b396384648b03f",
+      "candidate_sha256": "9d0744e1f10afcc246fbae4b09d2a2903054f3b6f4dbaf6ec8b396384648b03f"
+    },
+    "canvas-query/package.yaml": {
+      "source_sha256": "19f1bfe60add1aa9f7c27ebd56aacd923230da5d3fe9ef4c46e93927e7b23fab",
+      "candidate_sha256": "19f1bfe60add1aa9f7c27ebd56aacd923230da5d3fe9ef4c46e93927e7b23fab"
+    },
+    "maintenance-robot/conda.yaml": {
+      "source_sha256": "3a3fa3ac91f66d37f58d3fb36667c5fabacc01eb9a2eca2210af7f06fe2ba50e",
+      "candidate_sha256": "3a3fa3ac91f66d37f58d3fb36667c5fabacc01eb9a2eca2210af7f06fe2ba50e"
+    },
+    "mcp-v2-showcase/package.yaml": {
+      "source_sha256": "125024b6c430874bfeee0645e1d9be3980cf93e6a112af8152d65841431d0620",
+      "candidate_sha256": "125024b6c430874bfeee0645e1d9be3980cf93e6a112af8152d65841431d0620"
+    },
+    "minimal/package.yaml": {
+      "source_sha256": "1ea3643106430b0f65d9a2a9985bce44e27f0057898efb4063fff48ff8b9a054",
+      "candidate_sha256": "1ea3643106430b0f65d9a2a9985bce44e27f0057898efb4063fff48ff8b9a054"
+    },
+    "rattler-uv/package.yaml": {
+      "source_sha256": "15c4392931f7da73268f954b1acdf71ba869d23b2e26b0a3ef45010a7400d431",
+      "candidate_sha256": "15c4392931f7da73268f954b1acdf71ba869d23b2e26b0a3ef45010a7400d431"
+    },
+    "review/prototype/settlement-check/package.yaml": {
+      "source_sha256": "ffd93c99b812370056c7aee467dc170678e5345e57f936e686ddd1706136df5b",
+      "candidate_sha256": "ffd93c99b812370056c7aee467dc170678e5345e57f936e686ddd1706136df5b"
+    },
+    "uv-native/package.yaml": {
+      "source_sha256": "0dd2b1e89bb5b54253a42d80c8e7dc1e8adaf318dd68d2e026c729650893a7ab",
+      "candidate_sha256": "0dd2b1e89bb5b54253a42d80c8e7dc1e8adaf318dd68d2e026c729650893a7ab"
+    },
+    "workflow-producer-consumer/package.yaml": {
+      "source_sha256": "7b4bf08c351da699970bedb97aab9f5a7785fc8ea9fd78585ebf34ce922cd1a6",
+      "candidate_sha256": "7b4bf08c351da699970bedb97aab9f5a7785fc8ea9fd78585ebf34ce922cd1a6"
+    }
+  },
+  "changes": [],
+  "blockers": [],
+  "rcc_version": "18.20.0",
+  "provider_tools": {
+    "advanced/package.yaml": [],
+    "applications/csv-import-preflight/package.yaml": [
+      {
+        "layer": 0,
+        "provider": "uv-runtime",
+        "role": "owner",
+        "version": "0.9.26",
+        "selection": "release default",
+        "lock_sha256": null
+      },
+      {
+        "layer": 1,
+        "provider": "uv",
+        "role": "installer",
+        "version": "0.9.26",
+        "selection": "release default",
+        "lock_sha256": null
+      }
+    ],
+    "basic/package.yaml": [],
+    "canvas-query/package.yaml": [],
+    "maintenance-robot/conda.yaml": [
+      {
+        "layer": 0,
+        "provider": "uv-runtime",
+        "role": "owner",
+        "version": "0.9.26",
+        "selection": "release default",
+        "lock_sha256": null
+      },
+      {
+        "layer": 1,
+        "provider": "uv",
+        "role": "installer",
+        "version": "0.9.26",
+        "selection": "release default",
+        "lock_sha256": null
+      }
+    ],
+    "mcp-v2-showcase/package.yaml": [],
+    "minimal/package.yaml": [],
+    "rattler-uv/package.yaml": [
+      {
+        "layer": 0,
+        "provider": "rattler",
+        "role": "owner",
+        "version": "0.1.0",
+        "selection": "release default",
+        "lock_sha256": null
+      },
+      {
+        "layer": 1,
+        "provider": "uv",
+        "role": "installer",
+        "version": "0.9.26",
+        "selection": "release default",
+        "lock_sha256": null
+      }
+    ],
+    "review/prototype/settlement-check/package.yaml": [
+      {
+        "layer": 0,
+        "provider": "uv-runtime",
+        "role": "owner",
+        "version": "0.9.26",
+        "selection": "release default",
+        "lock_sha256": null
+      },
+      {
+        "layer": 1,
+        "provider": "uv",
+        "role": "installer",
+        "version": "0.9.26",
+        "selection": "release default",
+        "lock_sha256": null
+      }
+    ],
+    "uv-native/package.yaml": [
+      {
+        "layer": 0,
+        "provider": "uv-runtime",
+        "role": "owner",
+        "version": "0.9.26",
+        "selection": "release default",
+        "lock_sha256": null
+      },
+      {
+        "layer": 1,
+        "provider": "uv",
+        "role": "installer",
+        "version": "0.9.26",
+        "selection": "release default",
+        "lock_sha256": null
+      }
+    ],
+    "workflow-producer-consumer/package.yaml": []
+  }
+}

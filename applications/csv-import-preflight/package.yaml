@@ -1,0 +1,13 @@
+spec-version: v2
+name: CSV Import Preflight
+description: Find rows to repair before importing a CSV export.
+version: 0.1.0
+dependencies: rcc-provider-plan-v1
+rcc:
+  schema-version: 1
+  package-managers: {conda: uv-runtime, pypi: uv}
+  dependencies:
+    conda-forge: [python=3.12.12]
+    pypi: [actions-core==1.1.1]
+dev-tasks:
+  test: python -m unittest discover -s tests -v

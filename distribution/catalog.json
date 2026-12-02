@@ -1,0 +1,38 @@
+{
+  "settlement-check": {
+    "source": "review/prototype/settlement-check",
+    "version": "0.1.0",
+    "runtime": "1.2.0",
+    "rcc": "18.20.0",
+    "core": "1.1.1",
+    "files": [
+      ".cursor/skills/verify-settlement-check/SKILL.md",
+      ".cursor/skills/verify-settlement-check/features/README.md",
+      ".cursor/skills/verify-settlement-check/features/compare.md",
+      ".cursor/skills/verify-settlement-check/features/recover.md",
+      ".cursor/skills/verify-settlement-check/features/view.md",
+      ".cursor/skills/verify-settlement-check/scripts/drive.mjs",
+      ".cursor/skills/verify-settlement-check/scripts/verify.py",
+      "README.md",
+      "package.yaml",
+      "reconciliation.py",
+      "report.html",
+      "settlement_actions.py",
+      "tests/test_reconciliation.py"
+    ]
+  },
+  "csv-import-preflight": {
+    "source": "applications/csv-import-preflight",
+    "version": "0.1.0",
+    "runtime": "1.2.0",
+    "rcc": "18.20.0",
+    "core": "1.1.1",
+    "files": [
+      "README.md",
+      "import_actions.py",
+      "package.yaml",
+      "preflight.py",
+      "tests/test_preflight.py"
+    ]
+  }
+}
