@@ -1,5 +1,6 @@
 """Run both verified archives on one released Runtime, in full and compact catalog mode."""
 import argparse
+from contextlib import closing
 import json
 import os
 from pathlib import Path
@@ -106,7 +107,7 @@ def main(packager, output):
                     report["catalog"][mode] = journey(mode, rpc)
                 finally:
                     stop(proc)
-        with sqlite3.connect((temp/"data/server.db").as_uri()+"?mode=ro", uri=True) as db:
+        with closing(sqlite3.connect((temp/"data/server.db").as_uri()+"?mode=ro", uri=True)) as db:
             workers = {}
             for name, raw in db.execute("select name, env_json from action_package"):
                 worker = json.loads(raw)
