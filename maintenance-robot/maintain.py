@@ -164,7 +164,7 @@ def attach_receipts(report, paths):
 
 def publish_stage(path, root, staged):
     path = path.absolute()
-    if path.resolve().is_relative_to(root) or path.is_symlink():
+    if path.resolve().is_relative_to(root.resolve()) or path.is_symlink():
         raise ValueError("stage must be a new path outside the source checkout")
     if path.exists():
         members = list(path.rglob("*")) if path.is_dir() else []

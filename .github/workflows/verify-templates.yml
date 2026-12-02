@@ -43,6 +43,12 @@ jobs:
       - name: Build and exercise independently versioned archives
         run: |
           rcc task script -r maintenance-robot/robot.yaml --silent -- python "$GITHUB_WORKSPACE/distribution/acceptance.py" "$GITHUB_WORKSPACE/.released-runtime/templates/packaging/build_embedded_bundle.py" "$RUNNER_TEMP/applications"
+      - if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qualification-diagnostics-${{ matrix.target }}
+          path: ${{ runner.temp }}/native.json
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: reviewed-applications-${{ matrix.target }}
