@@ -42,7 +42,8 @@ jobs:
           persist-credentials: false
       - name: Build and exercise independently versioned archives
         run: |
-          rcc task script -r maintenance-robot/robot.yaml --silent -- python "$GITHUB_WORKSPACE/distribution/acceptance.py" "$GITHUB_WORKSPACE/.released-runtime/templates/packaging/build_embedded_bundle.py" "$RUNNER_TEMP/applications"
+          git -C .released-runtime cat-file blob 9ac8bc591422e12a3a6e583cbac07a12b09e387a:templates/packaging/build_embedded_bundle.py > "$RUNNER_TEMP/build_embedded_bundle.py"
+          rcc task script -r maintenance-robot/robot.yaml --silent -- python "$GITHUB_WORKSPACE/distribution/acceptance.py" "$RUNNER_TEMP/build_embedded_bundle.py" "$RUNNER_TEMP/applications"
       - if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
