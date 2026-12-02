@@ -1,0 +1,71 @@
+- generic [ref=t3-c53c05c4-b-e2] [box=0,0,1280,1394]:
+  - button "Disconnect and clear test connection" [ref=t3-c53c05c4-b-e9] [box=0,0,234,22]
+  - button "🌙" [ref=t3-c53c05c4-b-e10] [cursor=pointer] [box=1224,744,40,40]
+  - generic [ref=t3-c53c05c4-b-e20] [box=0,38,1280,975]:
+    - generic [ref=t3-c53c05c4-b-e21] [box=17,55,1246,25]:
+      - generic [ref=t3-c53c05c4-b-e22] [box=17,55,401,25]: Action Server:reconcile_settlement
+      - button "×" [ref=t3-c53c05c4-b-e23] [cursor=pointer] [box=1239,55,24,24]
+    - generic "Click to expand" [ref=t3-c53c05c4-b-e24] [cursor=pointer] [box=17,103,1246,53]:
+      - generic [ref=t3-c53c05c4-b-e25] [box=30,112,1220,17]:
+        - generic [ref=t3-c53c05c4-b-e26] [box=30,112,101,17]: 📥 Tool Input
+        - generic [ref=t3-c53c05c4-b-e27] [box=139,113,52,14]: 50 chars
+        - generic [ref=t3-c53c05c4-b-e28] [box=1241,113,9,14]: ▶
+      - generic [ref=t3-c53c05c4-b-e29] [box=30,133,1220,15]: "{ \"ledger_csv\": null, \"settlement_csv\": null }"
+    - iframe [active] [ref=t3-c53c05c4-b-e31] [box=17,172,1246,742]:
+      - iframe [active] [ref=t3-c53c05c4-b-f1e2] [box=0,0,1240,736]:
+        - main [ref=t3-c53c05c4-b-f2e2] [box=140,0,960,735]:
+          - heading "Settlement Check" [level=1] [ref=t3-c53c05c4-b-f2e3] [box=188,48,864,70]
+          - paragraph [ref=t3-c53c05c4-b-f2e4] [box=188,126,864,48]: Compare expected payments with a settlement export. Each reference must occur once per CSV. Use signed USD amounts.
+          - generic [ref=t3-c53c05c4-b-f2e5] [box=188,198,864,291]:
+            - generic [ref=t3-c53c05c4-b-f2e6] [box=188,215,864,186]:
+              - generic [ref=t3-c53c05c4-b-f2e7] [box=188,215,424,186]:
+                - text: Ledger CSV
+                - textbox "Ledger CSV" [ref=t3-c53c05c4-b-f2e8] [box=188,245,424,156]: reference,amount INV-401,120.00 INV-402,84.50 INV-403,35.00 REF-404,-12.00
+              - generic [ref=t3-c53c05c4-b-f2e9] [box=628,215,424,186]:
+                - text: Settlement CSV
+                - textbox "Settlement CSV" [ref=t3-c53c05c4-b-f2e10] [box=628,245,424,156]: reference,amount INV-401,120.00 INV-402,84.50 INV-403,35.00 REF-404,-12.00
+            - button "Compare payments" [ref=t3-c53c05c4-b-f2e11] [cursor=pointer] [box=188,413,206,45]
+            - status [ref=t3-c53c05c4-b-f2e12] [box=188,465,864,24]: Comparison complete. Payments balance.
+            - alert [box=188,496,864,0]
+          - region [ref=t3-c53c05c4-b-f2e56] [box=188,513,864,150]:
+            - heading "Payments balance" [level=2] [ref=t3-c53c05c4-b-f2e57] [box=188,530,864,28]
+            - paragraph [ref=t3-c53c05c4-b-f2e15] [box=188,565,864,24]: 4 references match exactly.
+            - generic [ref=t3-c53c05c4-b-f2e16] [box=188,605,864,58]:
+              - generic [ref=t3-c53c05c4-b-f2e17] [box=188,605,277,58]:
+                - term [ref=t3-c53c05c4-b-f2e18] [box=188,605,277,20]: Ledger
+                - definition [ref=t3-c53c05c4-b-f2e19] [box=188,626,277,37]: $227.50
+              - generic [ref=t3-c53c05c4-b-f2e20] [box=481,605,277,58]:
+                - term [ref=t3-c53c05c4-b-f2e21] [box=481,605,277,20]: Settlement
+                - definition [ref=t3-c53c05c4-b-f2e22] [box=481,626,277,37]: $227.50
+              - generic [ref=t3-c53c05c4-b-f2e23] [box=775,605,277,58]:
+                - term [ref=t3-c53c05c4-b-f2e24] [box=775,605,277,20]: Settlement minus ledger
+                - definition [ref=t3-c53c05c4-b-f2e25] [box=775,626,277,37]: $0.00
+    - generic "Click to expand" [ref=t3-c53c05c4-b-e32] [cursor=pointer] [box=17,934,1246,53]:
+      - generic [ref=t3-c53c05c4-b-e33] [box=30,943,1220,17]:
+        - generic [ref=t3-c53c05c4-b-e34] [box=30,943,109,17]: 📤 Tool Result
+        - generic [ref=t3-c53c05c4-b-e35] [box=147,944,59,14]: 988 chars
+        - generic [ref=t3-c53c05c4-b-e36] [box=1241,944,9,14]: ▶
+      - generic [ref=t3-c53c05c4-b-e37] [box=30,964,1220,15]: "{ \"_meta\": { \"ui\": { \"resourceUri\": \"ui://settlement-check/report.html\", \"visibili…"
+  - generic [ref=t3-c53c05c4-b-e12] [box=417,1045,446,332]:
+    - generic [ref=t3-c53c05c4-b-e13] [box=417,1045,446,61]:
+      - text: Server
+      - combobox "Server" [ref=t3-c53c05c4-b-e14] [box=417,1068,446,38]:
+        - option "Action Server" [selected] [box=0,0,0,0]
+    - generic [ref=t3-c53c05c4-b-e15] [box=417,1122,446,62]:
+      - text: Tool
+      - combobox "Tool" [ref=t3-c53c05c4-b-e16] [box=417,1145,446,39]:
+        - option "canvas_apply" [box=0,0,0,0]
+        - option "canvas_create" [box=0,0,0,0]
+        - option "canvas_get" [box=0,0,0,0]
+        - option "canvas_open" [box=0,0,0,0]
+        - option "canvas_preview" [box=0,0,0,0]
+        - option "canvas_release" [box=0,0,0,0]
+        - option "reconcile_settlement" [selected] [box=0,0,0,0]
+        - option "canvas_inspect" [box=0,0,0,0]
+        - option "catalog_call" [box=0,0,0,0]
+        - option "catalog_describe" [box=0,0,0,0]
+        - option "catalog_search" [box=0,0,0,0]
+    - generic [ref=t3-c53c05c4-b-e17] [box=417,1200,446,119]:
+      - text: Input
+      - textbox "Input" [ref=t3-c53c05c4-b-e18] [box=417,1223,446,96]: "{ \"ledger_csv\": null, \"settlement_csv\": null }"
+    - button "Call Tool" [ref=t3-c53c05c4-b-e19] [cursor=pointer] [box=540,1335,200,43]

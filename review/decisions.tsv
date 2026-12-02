@@ -1,0 +1,8 @@
+ts	phase	decision	why	evidence	result
+2026-12-02T11:44:02+00:00	platform	Measure released scaffolds before choosing an app	Eight shipped IDs gave a concrete baseline	evidence/releases.json	8 copied fixtures matched
+2026-12-02T11:44:02+00:00	product	Choose settlement exceptions and defer document approval	Useful first outcome needs no business account	specs/settlement-check.md	prototype
+2026-12-02T11:44:02+00:00	browser	Map invalid exports to the public expected-error type	Direct tests passed while the browser hid the line	browser/fixed-error.tree.txt	same iframe recovered
+2026-12-02T11:44:02+00:00	freshness	Move the new app to Python 3.12.12 and Core 1.1.1	Embedded provider catalog admits that patch	evidence/settlement-final/receipt.json	live worker resolved both pins
+2026-12-02T11:44:02+00:00	distribution	Run the skill from the extracted archive	Review should cover delivered bytes	evidence/settlement-archive/receipt.json	passed
+2026-12-02T11:44:02+00:00	maintenance	Gate proposals on empirical cold and warm native receipts	Resolution alone missed broken dev tests	evidence/maintenance-qualification-basic.json	broken test blocked
+2026-12-02T11:44:02+00:00	scope	Defer persistence and human decision authority to the second app	The same bearer cannot distinguish two actors	models/desk/checked/report.md	proposal only

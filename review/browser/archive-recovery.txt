@@ -1,0 +1,47 @@
+Generated archive browser journey
+
+            - status [ref=t3-c53c05c4-r-f2e12] [box=188,465,864,24]: Comparison complete. 3 exceptions to review.
+                - definition [ref=t3-c53c05c4-r-f2e19] [box=188,626,277,37]: $227.50
+                - definition [ref=t3-c53c05c4-r-f2e22] [box=481,626,277,37]: $206.00
+                - definition [ref=t3-c53c05c4-r-f2e25] [box=775,626,277,37]: "-$21.50"
+                    - cell "INV-402" [ref=t3-c53c05c4-r-f2e38] [box=188,755,150,44]
+                    - cell "Amount differs" [ref=t3-c53c05c4-r-f2e39] [box=338,755,286,44]
+                    - cell "$84.50" [ref=t3-c53c05c4-r-f2e40] [box=624,755,112,44]
+                    - cell "$80.00" [ref=t3-c53c05c4-r-f2e41] [box=737,755,163,44]
+                    - cell "-$4.50" [ref=t3-c53c05c4-r-f2e42] [box=899,755,153,44]
+                    - cell "INV-403" [ref=t3-c53c05c4-r-f2e44] [box=188,799,150,44]
+                    - cell "Missing from settlement" [ref=t3-c53c05c4-r-f2e45] [box=338,799,286,44]
+                    - cell "$35.00" [ref=t3-c53c05c4-r-f2e46] [box=624,799,112,44]
+                    - cell "Absent" [ref=t3-c53c05c4-r-f2e47] [box=737,799,163,44]
+                    - cell "-$35.00" [ref=t3-c53c05c4-r-f2e48] [box=899,799,153,44]
+                    - cell "INV-405" [ref=t3-c53c05c4-r-f2e50] [box=188,843,150,44]
+                    - cell "Only in settlement" [ref=t3-c53c05c4-r-f2e51] [box=338,843,286,44]
+                    - cell "Absent" [ref=t3-c53c05c4-r-f2e52] [box=624,843,112,44]
+                    - cell "$18.00" [ref=t3-c53c05c4-r-f2e53] [box=737,843,163,44]
+                    - cell "$18.00" [ref=t3-c53c05c4-r-f2e54] [box=899,843,153,44]
+
+            - alert [ref=t3-c53c05c4-s-f2e55] [box=188,496,864,24]: "500: Settlement line 3: duplicate reference. Supply one row per reference."
+
+            - status [ref=t3-c53c05c4-t-f2e12] [box=188,465,864,24]: Comparison complete. Payments balance.
+            - heading "Payments balance" [level=2] [ref=t3-c53c05c4-t-f2e57] [box=188,530,864,28]
+            - paragraph [ref=t3-c53c05c4-t-f2e15] [box=188,565,864,24]: 4 references match exactly.
+                - definition [ref=t3-c53c05c4-t-f2e19] [box=188,626,277,37]: $227.50
+                - definition [ref=t3-c53c05c4-t-f2e22] [box=481,626,277,37]: $227.50
+                - definition [ref=t3-c53c05c4-t-f2e25] [box=775,626,277,37]: $0.00
+
+MCP requests
+2026-12-02T11:37:52.885Z POST 200
+2026-12-02T11:37:52.893Z POST 202
+2026-12-02T11:37:52.897Z GET 200
+2026-12-02T11:37:52.908Z POST 200
+2026-12-02T11:37:52.917Z POST 200
+2026-12-02T11:38:35.863Z POST 200
+2026-12-02T11:38:36.100Z POST 200
+2026-12-02T11:39:38.335Z POST 200
+2026-12-02T11:39:52.275Z POST 200
+
+
+Worker interpreter and actions-core: 3.12.12 1.1.1
+All 13 archive members matched the generated source bytes.
+Inner archive SHA-256 87bc1f19147f17f3987ecb3228bb4ead0e4e71640f92e5a05a7c012940df2302
+Bundle SHA-256 bdb376fac304f6c4eab878bc03f5e867f0b45b472a28d2cfe77e82cef942a4f6

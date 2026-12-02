@@ -1,0 +1,160 @@
+name: Qualify template dependencies
+on:
+  schedule:
+    - cron: '41 6 * * 2'
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Package to check (empty checks the allowlist)
+        required: false
+        type: string
+      manifest:
+        description: One repository-relative manifest (empty checks all)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+concurrency:
+  group: template-maintenance
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: github.repository == 'joshyorko/actions-templates' && github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      changed: ${{ steps.audit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - run: python .github/workflows/maintenance/ci.py install linux-64
+      - name: Resolve candidate pins with the RCC robot
+        id: audit
+        env:
+          ONLY_PACKAGE: ${{ inputs.package }}
+          ONLY_MANIFEST: ${{ inputs.manifest }}
+        run: python .github/workflows/maintenance/ci.py plan
+      - name: Retain exact candidates or the blocker report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: maintenance-candidate
+          path: ${{ runner.temp }}/candidate
+          if-no-files-found: warn
+          retention-days: 14
+
+  archives:
+    needs: plan
+    if: needs.plan.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          repository: joshyorko/actions
+          ref: 9ac8bc591422e12a3a6e583cbac07a12b09e387a
+          path: .released-runtime
+          sparse-checkout: templates/packaging/build_embedded_bundle.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: maintenance-candidate
+          path: ${{ runner.temp }}/candidate
+      - name: Compare two builds and check every archived file against the candidate
+        run: python .github/workflows/maintenance/archive_check.py .released-runtime/templates/packaging/build_embedded_bundle.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: maintenance-archives
+          path: ${{ runner.temp }}/archive-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+
+  qualify:
+    needs: plan
+    if: needs.plan.outputs.changed == 'true'
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - {runner: ubuntu-24.04, target: linux-64}
+          - {runner: ubuntu-24.04-arm, target: linux-aarch64}
+          - {runner: windows-2022, target: win-64}
+          - {runner: macos-15, target: osx-arm64}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 105
+    steps:
+      - if: runner.os == 'Windows'
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: maintenance-candidate
+          path: ${{ runner.temp }}/candidate
+      - run: python .github/workflows/maintenance/ci.py install ${{ matrix.target }}
+      - name: Resolve and run each changed application and the maintenance robot
+        run: python .github/workflows/maintenance/ci.py qualify ${{ matrix.target }}
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: maintenance-receipt-${{ matrix.target }}
+          path: ${{ runner.temp }}/receipt-${{ matrix.target }}.json
+          if-no-files-found: warn
+          retention-days: 14
+
+  propose:
+    needs: [plan, qualify, archives]
+    if: needs.plan.outputs.changed == 'true' && needs.qualify.result == 'success' && needs.archives.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: maintenance-candidate
+          path: ${{ runner.temp }}/candidate
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: maintenance-receipt-*
+          path: ${{ runner.temp }}/receipts
+          merge-multiple: true
+      - name: Check source, candidate and qualified native results
+        id: files
+        run: python .github/workflows/maintenance/ci.py propose
+      - name: Verify default branch and ownership of the reserved PR branch
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote --heads origin "refs/heads/$DEFAULT_BRANCH" | cut -f1)" = "$GITHUB_SHA"
+          bot_ref=refs/remotes/origin/automation/template-dependencies
+          if git show-ref --verify --quiet "$bot_ref"; then
+            git log --format=%ce "$GITHUB_SHA..$bot_ref" |
+              awk '$0 != "41898282+github-actions[bot]@users.noreply.github.com" {exit 1}'
+          fi
+      - name: Open or refresh the maintenance PR
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          base: ${{ github.event.repository.default_branch }}
+          branch: automation/template-dependencies
+          add-paths: ${{ steps.files.outputs.paths }}
+          author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+          committer: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+          commit-message: 'chore(templates): refresh qualified dependency pins'
+          title: 'chore(templates): refresh qualified dependency pins'
+          body-path: ${{ runner.temp }}/maintenance-pr.md

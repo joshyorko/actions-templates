@@ -1,0 +1,33 @@
+{
+    "inputs": [
+        {
+            "inputName": "input-1",
+            "inputValue": {
+                "repository_info": {
+                    "owner_id": "RobotCode",
+                    "name": "scraper"
+                },
+                "limit": 10,
+                "github_access_token": "<specify-secret>"
+            }
+        }
+    ],
+    "metadata": {
+        "actionName": "get_repository_commits",
+        "actionRelativePath": "get_actions.py",
+        "schemaDescription": [
+            "repository_info.owner_id: string: The owner of the repository",
+            "repository_info.name: string: The name of the repository",
+            "limit: integer: The maximum number of commits to return (max 100)."
+        ],
+        "managedParamsSchemaDescription": {
+            "github_access_token": {
+                "type": "Secret",
+                "description": "Your private GitHub access token."
+            }
+        },
+        "inputFileVersion": "v3",
+        "kind": "action",
+        "actionSignature": "action/args: 'github_access_token: Secret, repository_info: RepositoryInfo, limit: int=10'"
+    }
+}

@@ -1,0 +1,23 @@
+---
+title: "Install a template update"
+---
+stateDiagram-v2
+  s0: Previous version usable
+  s1: Downloading update
+  s2: Download complete
+  s3: Update stopped, previous version usable
+  s4: Archive verified
+  s5: Verified copy cached
+  s6: New version selected
+  [*] --> s0
+  s0 --> s1: request update
+  s1 --> s2: download finishes
+  s1 --> s3: interrupt update
+  s2 --> s3: archive fails verification or interrupt update
+  s2 --> s4: archive passes verification
+  s3 --> s1: request update
+  s4 --> s3: interrupt update
+  s4 --> s5: store verified content
+  s5 --> s3: interrupt update
+  s5 --> s6: select cached version
+  s3 --> s5: retry with verified cache

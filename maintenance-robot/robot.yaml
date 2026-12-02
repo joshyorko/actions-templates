@@ -1,0 +1,9 @@
+tasks:
+  audit:
+    shell: python maintain.py
+  sdk-gate:
+    shell: python sdk_gate.py
+  test:
+    shell: python -m unittest discover -s tests -v
+condaConfigFile: conda.yaml
+artifactsDir: output

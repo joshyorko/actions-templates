@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-02",
+  "platforms": [
+    "linux-64",
+    "linux-aarch64",
+    "win-64",
+    "osx-arm64"
+  ],
+  "inventory": [
+    {
+      "manifest": "uv-native/package.yaml",
+      "section": "rcc.layers[0].uv-runtime",
+      "provider": "uv-runtime",
+      "package": "python",
+      "group": "python-env",
+      "operator": "=",
+      "declared": "3.12.11",
+      "qualified_pin": null,
+      "candidate": null,
+      "latest_stable": null,
+      "status": "unselected",
+      "reason": "outside selected update group"
+    },
+    {
+      "manifest": "uv-native/package.yaml",
+      "section": "rcc.layers[1].uv",
+      "provider": "pypi",
+      "package": "actions-core",
+      "group": "actions-sdk",
+      "operator": "==",
+      "declared": "1.1.1",
+      "qualified_pin": null,
+      "candidate": "1.1.1",
+      "latest_stable": "1.1.1",
+      "status": "current",
+      "index": "https://pypi.org/pypi/actions-core/json",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "highest eligible pin in supported family"
+    }
+  ],
+  "manifests": {
+    "uv-native/package.yaml": {
+      "source_sha256": "84737df7f2f52c8c6076b82507fdadddf63b7c02376f7f58d356181943f80bb9",
+      "candidate_sha256": "84737df7f2f52c8c6076b82507fdadddf63b7c02376f7f58d356181943f80bb9"
+    }
+  },
+  "changes": [],
+  "blockers": []
+}

@@ -1,0 +1,33 @@
+{
+  "platform": "linux-64",
+  "runtime": "1.2.0",
+  "rcc": "18.20.0",
+  "archives": {
+    "settlement-check": "d1b1f66aa46754ed29de09a6e6b04c4a8fd099bdb54af9bb64140644469faa1d",
+    "csv-import-preflight": "7039cc6890f4076f2c7e93875ebcd32fb677a969a659cb97a9401aea8790b6c6"
+  },
+  "catalog": {
+    "full": {
+      "ready_rows": 1,
+      "difference_cents": -425,
+      "preflight_directly_listed": true,
+      "catalog_revision": "6b0d605749cca474f73dc88468183206ad0caf9db0e50ff2dbf9d108ba1f693a"
+    },
+    "compact": {
+      "ready_rows": 1,
+      "difference_cents": -425,
+      "preflight_directly_listed": false,
+      "catalog_revision": "a2d37a76e0b19edeb0d95fad7ac7b9c69f66a82c49231c7900b8d16ecf13d0e5"
+    }
+  },
+  "workers": {
+    "Settlement Check": {
+      "core": "1.1.1",
+      "python": "3.12.12"
+    },
+    "CSV Import Preflight": {
+      "core": "1.1.1",
+      "python": "3.12.12"
+    }
+  }
+}

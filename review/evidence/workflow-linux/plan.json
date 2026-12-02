@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-02",
+  "platforms": [
+    "linux-64",
+    "linux-aarch64",
+    "win-64",
+    "osx-arm64"
+  ],
+  "inventory": [
+    {
+      "manifest": "uv-native/package.yaml",
+      "section": "rcc.layers[0].uv-runtime",
+      "provider": "uv-runtime",
+      "package": "python",
+      "group": "python-env",
+      "operator": "=",
+      "declared": "3.12.11",
+      "qualified_pin": null,
+      "candidate": null,
+      "latest_stable": null,
+      "status": "unselected",
+      "reason": "outside selected update group"
+    },
+    {
+      "manifest": "uv-native/package.yaml",
+      "section": "rcc.layers[1].uv",
+      "provider": "pypi",
+      "package": "actions-core",
+      "group": "actions-sdk",
+      "operator": "==",
+      "declared": "1.1.0",
+      "qualified_pin": null,
+      "candidate": "1.1.1",
+      "latest_stable": "1.1.1",
+      "status": "candidate",
+      "index": "https://pypi.org/pypi/actions-core/json",
+      "declared_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "candidate_platforms": [
+        "linux-64",
+        "linux-aarch64",
+        "osx-arm64",
+        "win-64"
+      ],
+      "qualification": "native application execution required",
+      "reason": "eligible update awaits behavior tests"
+    }
+  ],
+  "manifests": {
+    "uv-native/package.yaml": {
+      "source_sha256": "38ebd9783ad9f04ebe8e85a199abc466904dab7074ffe40c9a4a2299a2d4f133",
+      "candidate_sha256": "84737df7f2f52c8c6076b82507fdadddf63b7c02376f7f58d356181943f80bb9"
+    }
+  },
+  "changes": [
+    {
+      "manifest": "uv-native/package.yaml",
+      "section": "rcc.layers[1].uv",
+      "group": "actions-sdk",
+      "package": "actions-core",
+      "old": "1.1.0",
+      "new": "1.1.1"
+    }
+  ],
+  "blockers": []
+}

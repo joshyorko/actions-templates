@@ -1,0 +1,56 @@
+{
+  "platform": "Linux-7.3.7-x86_64-with-glibc2.44",
+  "plugin": "0.6.1",
+  "digests": {
+    "action-server": "8d92cd36788f1a434ae31cb590bf26462f0391ca99838bef8c685f7e1d9f7cba",
+    "rcc": "b771816ae1f051528867ea4f9ee4fbdc1f47220203b79f083e7b7dc2e22fb72b"
+  },
+  "load_average": [
+    4.94091796875,
+    3.2646484375,
+    2.0400390625
+  ],
+  "seconds": {
+    "embedded_scaffold": 0.444,
+    "copy_app_into_empty_directory": 0.0015,
+    "cold_environment_and_import": 26.426,
+    "worker_inventory": 0.193,
+    "warm_start_to_openapi": 4.084,
+    "mcp_journey": 9.268,
+    "warm_start_to_useful_mcp_result": 7.008,
+    "copy_to_first_verified_mcp_result": 33.629,
+    "tests_in_resolved_python": 0.38,
+    "customized_cli": 0.581,
+    "declared_dev_task": 3.688
+  },
+  "source_sha256": {
+    "settlement_actions.py": "0cd65b4953a2e32f4d94d35cc065a7ae8638057850f75e6ed91397d1af3a1753",
+    "report.html": "5d8bdeafb31ce5bc6adb505cf6764c5fb8540fc69dc95edc6dd06f575dc7a155",
+    "reconciliation.py": "4631bb8c2b04720cf21006414967778ea2416cd342abb4f371589d058360c7d4",
+    "package.yaml": "db46f90fe09e302665ebc918c593c8fc74db67aeacec76bccbb70a3b89b6baa6",
+    "README.md": "0f8ff6019028fa33a4abbeb5f4670ddcc0013f9645d1dbabfea59161312bc72f"
+  },
+  "worker": {
+    "python": "3.12.12",
+    "core": "1.1.1"
+  },
+  "runtime_result_files": 4,
+  "tests": "passed",
+  "customization": {
+    "status": "balanced",
+    "currency": "USD",
+    "matched_count": 1,
+    "ledger_total_cents": 2350,
+    "settlement_total_cents": 2350,
+    "difference_cents": 0,
+    "exceptions": []
+  },
+  "declared_dev_task": "passed",
+  "configuration": {
+    "app_settings": 0,
+    "external_business_credentials": 0,
+    "client": "one loopback endpoint with bearer",
+    "test_prerequisites": "installed verified binaries, RCC plugin, Node and official SDK"
+  },
+  "scratch_removed": true
+}

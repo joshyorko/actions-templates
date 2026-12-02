@@ -1,0 +1,7 @@
+dependencies: rcc-provider-plan-v1
+rcc:
+  schema-version: 1
+  package-managers: {conda: uv-runtime, pypi: uv}
+  dependencies:
+    - python=3.12.12
+    - pip: [PyYAML==6.0.4, packaging==26.4]

@@ -1,0 +1,59 @@
+{
+  "platform": "linux-64",
+  "rcc": {
+    "sha256": "b771816ae1f051528867ea4f9ee4fbdc1f47220203b79f083e7b7dc2e22fb72b",
+    "version": "v18.20.0"
+  },
+  "results": [
+    {
+      "checks": {
+        "cold": {
+          "assertions": [
+            "exact per-run echo"
+          ],
+          "seconds_to_result": 10.305
+        },
+        "warm": {
+          "assertions": [
+            "exact per-run echo"
+          ],
+          "seconds_to_result": 3.236
+        }
+      },
+      "manifest": "uv-native/package.yaml",
+      "resolved": {
+        "runtime": {
+          "conda": {},
+          "python": "3.12.11",
+          "python_distributions": {
+            "actions-core": "1.1.0",
+            "actions-http-helper": "1.0.3",
+            "annotated-types": "0.8.0",
+            "cffi": "2.1.1",
+            "cryptography": "51.0.0",
+            "docstring_parser_fork": "0.0.5",
+            "pip": "24.3.1",
+            "psutil": "7.2.2",
+            "pycparser": "3.12",
+            "pydantic": "2.14.4",
+            "pydantic_core": "2.50.5",
+            "pyyaml": "6.0.4",
+            "truststore": "0.10.5",
+            "types-pyyaml": "6.0.12.20261122",
+            "typing-inspection": "0.4.5",
+            "typing_extensions": "4.16.0",
+            "urllib3": "2.8.0"
+          }
+        }
+      },
+      "sha256": "38ebd9783ad9f04ebe8e85a199abc466904dab7074ffe40c9a4a2299a2d4f133",
+      "status": "passed"
+    }
+  ],
+  "runtime": {
+    "sha256": "8d92cd36788f1a434ae31cb590bf26462f0391ca99838bef8c685f7e1d9f7cba",
+    "version": "1.2.0"
+  },
+  "schema_version": 1,
+  "status": "passed"
+}

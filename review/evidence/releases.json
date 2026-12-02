@@ -1,0 +1,147 @@
+{
+  "retrieved_utc": "2026-12-02T11:27:25.192710+00:00",
+  "artifacts": [
+    {
+      "version": "1.2.0",
+      "tag": "actions-runtime-1.2.0",
+      "release": "https://github.com/joshyorko/actions/releases/tag/actions-runtime-1.2.0",
+      "published": "2026-12-02T10:19:41Z",
+      "asset": "actions-runtime-1.2.0-linux64",
+      "size": 136822618,
+      "published_digest": "sha256:8d92cd36788f1a434ae31cb590bf26462f0391ca99838bef8c685f7e1d9f7cba",
+      "installed_digest": "8d92cd36788f1a434ae31cb590bf26462f0391ca99838bef8c685f7e1d9f7cba",
+      "path": "/home/linuxbrew/.linuxbrew/Caskroom/action-server/1.2.0/actions-runtime-1.2.0-linux64"
+    },
+    {
+      "version": "v18.20.0",
+      "tag": "v18.20.0",
+      "release": "https://github.com/joshyorko/rcc/releases/tag/v18.20.0",
+      "published": "2026-11-30T04:43:32Z",
+      "asset": "rcc-linux64",
+      "size": 54952098,
+      "published_digest": "sha256:b771816ae1f051528867ea4f9ee4fbdc1f47220203b79f083e7b7dc2e22fb72b",
+      "installed_digest": "b771816ae1f051528867ea4f9ee4fbdc1f47220203b79f083e7b7dc2e22fb72b",
+      "path": "/home/linuxbrew/.linuxbrew/Caskroom/rcc/18.20.0/rcc-linux64"
+    }
+  ],
+  "published_wheels": [
+    {
+      "name": "actions-core",
+      "version": "1.1.1",
+      "source": "https://pypi.org/pypi/actions-core/1.1.1/json",
+      "downloaded_sha256": "b37e16d79771a2e671fa821135dcabf367b0337c7d5b48b2c57ffc32e1992d20",
+      "filename": "actions_core-1.1.1-py3-none-any.whl",
+      "sha256": "b37e16d79771a2e671fa821135dcabf367b0337c7d5b48b2c57ffc32e1992d20",
+      "upload_time_iso_8601": "2026-12-02T04:26:37.483617Z"
+    },
+    {
+      "name": "actions-runtime",
+      "version": "1.2.0",
+      "source": "https://pypi.org/pypi/actions-runtime/1.2.0/json",
+      "downloaded_sha256": "819c98c4468a1b0c7da25e19483f8979f3924903a2d8fff748992792c7568f71",
+      "filename": "actions_runtime-1.2.0-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "819c98c4468a1b0c7da25e19483f8979f3924903a2d8fff748992792c7568f71",
+      "upload_time_iso_8601": "2026-12-02T10:19:18.602134Z"
+    },
+    {
+      "name": "actions-work-items",
+      "version": "0.5.0",
+      "source": "https://pypi.org/pypi/actions-work-items/0.5.0/json",
+      "downloaded_sha256": "0aaea32c8e3b9f25a1de40083909d684418e8b4288fd504383233f53b95dcbb4",
+      "filename": "actions_work_items-0.5.0-py3-none-any.whl",
+      "sha256": "0aaea32c8e3b9f25a1de40083909d684418e8b4288fd504383233f53b95dcbb4",
+      "upload_time_iso_8601": "2026-11-12T18:35:50.826358Z"
+    }
+  ],
+  "source_commits": {
+    "actions": "9ac8bc591422e12a3a6e583cbac07a12b09e387a",
+    "rcc": "734a6ed24b603ab1c32ee9246e17f04686216f31",
+    "plugins": "435586541e13802194a5b0d2a3c66b00c9319ee9",
+    "robot-templates": "89dade6f13c1696cfcb091e95a59484456cb4e46",
+    "actions-cookbook": "1911f5b1f4cbe366a9f19e50bbe92f4f63fdcb75"
+  },
+  "generated_templates": [
+    {
+      "name": "advanced",
+      "description": "Advanced - An example showcasing more advanced configuration features of Actions.",
+      "files": 15,
+      "tests": 1,
+      "tree_digest": "cbfd9e75f0b63b02380e3eaaa2fa9433340119688f8bd65a839289c0286d7dfd",
+      "workspace_missing": [],
+      "workspace_extra": [],
+      "workspace_different": []
+    },
+    {
+      "name": "basic",
+      "description": "Basic - Offline word-count action using Actions Core.",
+      "files": 10,
+      "tests": 1,
+      "tree_digest": "5596e2e72ceb9b8d8faca369476394839cfb58dea144b931817fbb98d132dd06",
+      "workspace_missing": [],
+      "workspace_extra": [],
+      "workspace_different": []
+    },
+    {
+      "name": "canvas-query",
+      "description": "Canvas Query - A local typed Action rendered in the Canvas MCP App View.",
+      "files": 8,
+      "tests": 1,
+      "tree_digest": "e8b86889e0200f12a0e128cc7e73e0dc40a600880bd53a2bc0c5484b5ac66491",
+      "workspace_missing": [],
+      "workspace_extra": [],
+      "workspace_different": []
+    },
+    {
+      "name": "mcp-v2-showcase",
+      "description": "MCP v2 Showcase - A local example of the stateless core MCP protocol.",
+      "files": 7,
+      "tests": 1,
+      "tree_digest": "b024b9f3e55f63665d96eac0dca1dfe11e6d503a6027158cf0497d035db9ae9c",
+      "workspace_missing": [],
+      "workspace_extra": [],
+      "workspace_different": []
+    },
+    {
+      "name": "minimal",
+      "description": "Minimal - A bare bone starting template.",
+      "files": 10,
+      "tests": 1,
+      "tree_digest": "fe8f32a27108efb3def854fd74fb4569194962307637df49d5f54e952763b60c",
+      "workspace_missing": [],
+      "workspace_extra": [],
+      "workspace_different": []
+    },
+    {
+      "name": "rattler-uv",
+      "description": "Rattler + UV - Typed Action using a named RCC channel for native packages and UV for PyPI.",
+      "files": 4,
+      "tests": 1,
+      "tree_digest": "c3d9a6cf6f4f72925c5415ccdac24b7735b4c2ed2f8ff1f59857627b76c6f0ae",
+      "workspace_missing": [],
+      "workspace_extra": [],
+      "workspace_different": []
+    },
+    {
+      "name": "uv-native",
+      "description": "UV Native - Minimal typed Action using RCC-managed Python and UV without Conda channels.",
+      "files": 4,
+      "tests": 1,
+      "tree_digest": "97de380dff87ab50e4b562104706ef2e2205b8ab180200f8315d74c94583303f",
+      "workspace_missing": [],
+      "workspace_extra": [],
+      "workspace_different": []
+    },
+    {
+      "name": "workflow-producer-consumer",
+      "description": "Workflow/Producer-Consumer - Producer-consumer workflow pattern using work items.",
+      "files": 4,
+      "tests": 0,
+      "tree_digest": "a2b65fb99aaf94080863ecc48f760f6e7187e782a54e3784f9d2a3e23df74c19",
+      "workspace_missing": [],
+      "workspace_extra": [],
+      "workspace_different": []
+    }
+  ],
+  "embedded_bundle_sha256": "7264b7016181f3cbbd74cc6c3079cb6a68f0a0cb596e47dd4595f115dab4464f",
+  "method": "SHA-256 of existing Linux executables vs asset digest and byte length from GitHub; downloaded wheels vs PyPI digest and wheel METADATA; all eight independent CLI scaffolds compared file-for-file against workspace. Tree hash is SHA256 over Python json.dumps(filename_to_sha256,sort_keys=True) UTF-8."
+}

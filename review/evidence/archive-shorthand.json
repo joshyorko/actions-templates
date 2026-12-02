@@ -1,0 +1,27 @@
+{
+  "inner_sha256": "cf18a0d2cf52a74c02c043aa58c791673202f3f24665df39624034233aec4091",
+  "outer_sha256": "b215fab45b1acd3ec6425c30e6252963099e918c8607fb32deffe834a49c780c",
+  "packager_sha256": "c542c3a26221dabd86e0b6aff0aa8a784dfb0c240350bf289987be4ce0f40eed",
+  "identical_builds": 2,
+  "members": [
+    ".cursor/skills/verify-settlement-check/SKILL.md",
+    ".cursor/skills/verify-settlement-check/features/README.md",
+    ".cursor/skills/verify-settlement-check/features/compare.md",
+    ".cursor/skills/verify-settlement-check/features/recover.md",
+    ".cursor/skills/verify-settlement-check/features/view.md",
+    ".cursor/skills/verify-settlement-check/scripts/drive.mjs",
+    ".cursor/skills/verify-settlement-check/scripts/verify.py",
+    "README.md",
+    "package.yaml",
+    "reconciliation.py",
+    "report.html",
+    "settlement_actions.py",
+    "tests/test_reconciliation.py"
+  ],
+  "changed_from_browser_tested_archive": [
+    "package.yaml"
+  ],
+  "python": "3.14.9",
+  "zlib": "1.3.1.zlib-ng",
+  "bytes": 18131
+}
