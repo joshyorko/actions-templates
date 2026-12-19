@@ -34,7 +34,10 @@ To adopt another bank's column names, change the header in `reconciliation.py`, 
 
 ```sh
 action-server devenv task test
+action-server devenv task lint
 ```
+
+`lint` runs the pinned Ruff from `rcc.dev-dependencies`, which only the local development environment installs; `prettify` applies `ruff format` when you want it. Runtime 1.4.0's managed deployment compiler rejects development dependencies, so this manifest targets local and catalog use.
 
 `settlement_actions.py` owns the MCP interface. `reconciliation.py` owns validation, decimal-to-cent conversion and comparison. `report.html` owns the interactive view. Reopen the Runtime after changing action signatures.
 

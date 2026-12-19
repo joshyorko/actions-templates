@@ -4,23 +4,27 @@ name: Workflow Producer-Consumer Template
 description: Producer-consumer workflow pattern using work items.
 version: 0.0.1
 
-dependencies:
-  conda-forge:
-    - python=3.12.16
-    - uv=0.8.24
-  pypi:
-    - actions-core=1.1.1
-    - actions-work-items=0.5.0
-    - requests>=2.31.0
-
-dev-dependencies:
-  conda-forge:
-    - pytest=8.4.2
-    - ruff=0.14.14
+dependencies: rcc-provider-plan-v1
+rcc:
+  schema-version: 1
+  package-managers: {conda: rattler, pypi: uv}
+  channels: [conda-forge]
+  dependencies:
+    conda-forge:
+      - python=3.12.16
+    pypi:
+      - actions-core==1.1.2
+      - actions-work-items==0.6.1
+  dev-dependencies:
+    conda-forge:
+      - pytest=8.4.2
+      - ruff=0.14.14
 
 dev-tasks:
   test: python -m pytest tests
-  lint: ruff check . && ruff format --check .
+  lint: |
+    ruff check .
+    ruff format --check .
 
 packaging:
   exclude:

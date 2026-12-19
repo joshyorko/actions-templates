@@ -34,7 +34,7 @@ class VerifyReleasePolicyTests(unittest.TestCase):
             if "repos/joshyorko/rcc/" in url:
                 payload = self._release("rcc", "v18.20.0")
             elif "repos/joshyorko/actions/" in url:
-                payload = self._release("actions", "actions-runtime-1.2.0")
+                payload = self._release("actions", ci.RUNTIME_TAG)
             else:
                 self.fail(f"Unexpected release lookup: {url}")
             self.assertEqual(timeout, 30)
@@ -47,7 +47,7 @@ class VerifyReleasePolicyTests(unittest.TestCase):
             urls,
             [
                 "https://api.github.com/repos/joshyorko/rcc/releases/tags/v18.20.0",
-                "https://api.github.com/repos/joshyorko/actions/releases/tags/actions-runtime-1.2.0",
+                f"https://api.github.com/repos/joshyorko/actions/releases/tags/{ci.RUNTIME_TAG}",
             ],
         )
         self.assertFalse(any(url.endswith("/latest") for url in urls))
@@ -55,7 +55,7 @@ class VerifyReleasePolicyTests(unittest.TestCase):
     def test_pinned_asset_digest_mismatch_fails_closed(self):
         def response(url, timeout):
             repo = "rcc" if "repos/joshyorko/rcc/" in url else "actions"
-            tag = "v18.20.0" if repo == "rcc" else "actions-runtime-1.2.0"
+            tag = "v18.20.0" if repo == "rcc" else ci.RUNTIME_TAG
             return io.BytesIO(json.dumps(self._release(repo, tag, mismatch=True)).encode())
 
         with patch.object(ci.urllib.request, "urlopen", side_effect=response):

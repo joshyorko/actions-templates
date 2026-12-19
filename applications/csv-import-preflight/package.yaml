@@ -9,5 +9,21 @@ rcc:
   dependencies:
     conda-forge: [python=3.12.12]
     pypi: [actions-core==1.1.2]
+  dev-dependencies:
+    pypi: [ruff==0.14.14]
 dev-tasks:
   test: python -m unittest discover -s tests -v
+  lint: ruff check .
+  prettify: ruff format .
+packaging:
+  exclude:
+    - ./.git/**
+    - ./.vscode/**
+    - ./output/**
+    - ./venv/**
+    - ./.venv/**
+    - ./**/*.pyc
+    - ./**/*.zip
+    - ./**/.env
+    - ./**/__pycache__/**
+    - ./**/*_cache/**

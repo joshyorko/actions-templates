@@ -19,8 +19,11 @@ TEMP = Path(os.environ["RUNNER_TEMP"]).resolve()
 BUNDLE = TEMP / "candidate"
 PINS = json.loads((HERE / "tools.json").read_text())
 OWN_ENV = "maintenance-robot/conda.yaml"
-RELEASES = {"rcc": "rcc/releases/download/v18.20.0",
-            "action-server": "actions/releases/download/actions-runtime-1.2.0"}
+RCC_TAG = "v18.20.0"
+# Runtime 1.4.0 publishes Linux x64, Linux ARM64 and Windows x64 executables only; macOS is paused.
+RUNTIME_TAG = "actions-runtime-1.4.0"
+RELEASES = {"rcc": f"rcc/releases/download/{RCC_TAG}",
+            "action-server": f"actions/releases/download/{RUNTIME_TAG}"}
 
 
 def require(condition, message):
@@ -76,7 +79,7 @@ def install(target):
 
 def verify_release_policy():
     """Verify exact pinned releases without treating newer releases as failures."""
-    for repo, tag, command in (("rcc", "v18.20.0", "rcc"), ("actions", "actions-runtime-1.2.0", "action-server")):
+    for repo, tag, command in (("rcc", RCC_TAG, "rcc"), ("actions", RUNTIME_TAG, "action-server")):
         url = f"https://api.github.com/repos/joshyorko/{repo}/releases/tags/{quote(tag, safe='')}"
         with urllib.request.urlopen(url, timeout=30) as stream:
             release = json.load(stream)
@@ -189,7 +192,7 @@ def propose():
             "The Files changed tab shows the exact old and new pins.", "", "## Verification", "",
             f"All {len(PINS)} native jobs passed the behavioral checks for the candidate bytes and the maintenance robot.",
             f"The audit, platform receipts, resolved versions and timings are attached to [the workflow run]({run}).",
-            "", "The audit and qualification recorded zero blockers. Intel macOS has no Runtime 1.2.0 binary."]
+            "", "The audit and qualification recorded zero blockers. Runtime 1.4.0 publishes no macOS binary."]
     (TEMP / "maintenance-pr.md").write_text("\n".join(body) + "\n", encoding="utf-8")
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as file:
         print("paths<<MAINTENANCE_PATHS", *names, "MAINTENANCE_PATHS", sep="\n", file=file)

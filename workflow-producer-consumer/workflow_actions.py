@@ -33,7 +33,9 @@ def _ensure_init():
     except RuntimeError:
         if not os.environ.get("RC_WORKITEM_DB_PATH"):
             # Support both neutral and legacy env var names
-            datadir = os.environ.get("ACTION_SERVER_DATADIR") or os.environ.get("ACTIONS_RUNTIME_DATADIR", ".")
+            datadir = os.environ.get("ACTION_SERVER_DATADIR") or os.environ.get(
+                "ACTIONS_RUNTIME_DATADIR", "."
+            )
             os.environ["RC_WORKITEM_DB_PATH"] = str(Path(datadir) / "workitems.db")
         init()
 
@@ -61,18 +63,22 @@ def producer(items: str) -> Response[dict]:
         return Response(result={"status": "error", "error": f"Invalid JSON: {e}"})
 
     if not isinstance(items_list, list):
-        return Response(result={"status": "error", "error": "Items must be a JSON array"})
+        return Response(
+            result={"status": "error", "error": "Items must be a JSON array"}
+        )
 
     created = []
     for item in items_list:
         item_id = seed_input(payload=item, queue_name="default")
         created.append({"id": item_id, "payload": item})
 
-    return Response(result={
-        "status": "success",
-        "items_created": len(created),
-        "items": created,
-    })
+    return Response(
+        result={
+            "status": "success",
+            "items_created": len(created),
+            "items": created,
+        }
+    )
 
 
 @action
@@ -98,7 +104,6 @@ def consumer(max_items: int = 10) -> Response[dict]:
     success_count = 0
 
     for item in islice(workitems.inputs, max(0, max_items)):
-
         payload = item.payload
 
         with item:  # Auto-releases on success, fails on exception
@@ -114,21 +119,25 @@ def consumer(max_items: int = 10) -> Response[dict]:
             workitems.outputs.create(result)
 
             success_count += 1
-            processed.append({
-                "id": item.id,
-                "status": "success",
-                "result": result,
-            })
+            processed.append(
+                {
+                    "id": item.id,
+                    "status": "success",
+                    "result": result,
+                }
+            )
 
     fail_count = len([i for i in workitems.inputs.released if i.state == State.FAILED])
 
-    return Response(result={
-        "status": "completed",
-        "processed": len(processed) + fail_count,
-        "success": success_count,
-        "failed": fail_count,
-        "items": processed,
-    })
+    return Response(
+        result={
+            "status": "completed",
+            "processed": len(processed) + fail_count,
+            "success": success_count,
+            "failed": fail_count,
+            "items": processed,
+        }
+    )
 
 
 @action

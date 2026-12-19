@@ -1,10 +1,11 @@
-"""Check Runtime 1.2.0 compatibility in every active application manifest."""
+"""Check Runtime 1.4.0 compatibility in every active application manifest."""
 from pathlib import Path
 from packaging.specifiers import SpecifierSet
 from maintain import discover, POLICY
 from manifests import pins
 
-REQUIRES = {"actions-core": ">=1.1.1,<2", "actions-work-items": ">=0.5.0,<0.6", "actions-http-helper": ">=1.0.3,<2"}
+# Runtime 1.4.0 wheel metadata: Core >=1.1.2,<2, Work Items >=0.6.1,<0.7, HTTP Helper >=1.0.3,<2.
+REQUIRES = {"actions-core": ">=1.1.2,<2", "actions-work-items": ">=0.6.1,<0.7", "actions-http-helper": ">=1.0.3,<2"}
 
 
 def check(path):

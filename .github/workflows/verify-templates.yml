@@ -80,7 +80,6 @@ jobs:
           - {runner: ubuntu-24.04, target: linux-64}
           - {runner: ubuntu-24.04-arm, target: linux-aarch64}
           - {runner: windows-2022, target: win-64}
-          - {runner: macos-15, target: osx-arm64}
     runs-on: ${{ matrix.runner }}
     defaults:
       run:
