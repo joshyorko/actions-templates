@@ -245,10 +245,16 @@ def action_checks(manifest, name, env, temp, runtime, rcc, row):
         dev = rcc_environment(rcc, manifest, env, dev=True)
         row["resolved"]["dev"] = inventory(dev["PYTHON_EXE"], cwd, dev)
         row["validated_pins"] = verified_pins(manifest, row["resolved"])
-    if "test" in yaml.safe_load(manifest_text).get("dev-tasks", {}):
+    tasks = yaml.safe_load(manifest_text).get("dev-tasks", {})
+    if "test" in tasks:
         command([runtime, "devenv", "--datadir", str(temp / "data"), "task", "test"],
                 cwd, env, "declared Runtime test task", require_tests=True)
         row["checks"]["dev_tests"] = "passed"
+    if "lint" in tasks:
+        # Exercises rcc.dev-dependencies through the Runtime's own development environment.
+        command([runtime, "devenv", "--datadir", str(temp / "data"), "task", "lint"],
+                cwd, env, "declared Runtime lint task")
+        row["checks"]["dev_lint"] = "passed"
 
 
 
@@ -327,7 +333,7 @@ def main(argv=None):
                 temp = Path(folder).resolve()
                 env = child_env(temp, rcc)
                 for tool, binary, expected in (("rcc", rcc, "v18.20.0"),
-                                               ("runtime", runtime, "1.2.0")):
+                                               ("runtime", runtime, "1.4.0")):
                     out = command([binary, "version"], temp, env, f"{tool} version", timeout=90)
                     require(expected in out.split(), f"unsupported {tool} version")
                     receipt[tool] = {"version": expected, "sha256": hashlib.sha256(Path(binary).read_bytes()).hexdigest()}

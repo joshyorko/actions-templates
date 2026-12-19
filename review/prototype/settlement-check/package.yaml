@@ -1,13 +1,29 @@
 spec-version: v2
 name: Settlement Check
 description: Reconcile USD ledger and settlement CSVs by payment reference.
-version: 0.1.0
+version: 0.2.0
 dependencies: rcc-provider-plan-v1
 rcc:
   schema-version: 1
   package-managers: {conda: uv-runtime, pypi: uv}
   dependencies:
     conda-forge: [python=3.12.12]
-    pypi: [actions-core==1.1.1]
+    pypi: [actions-core==1.1.2]
+  dev-dependencies:
+    pypi: [ruff==0.14.14]
 dev-tasks:
   test: python -m unittest discover -s tests -v
+  lint: ruff check .
+  prettify: ruff format .
+packaging:
+  exclude:
+    - ./.git/**
+    - ./.vscode/**
+    - ./output/**
+    - ./venv/**
+    - ./.venv/**
+    - ./**/*.pyc
+    - ./**/*.zip
+    - ./**/.env
+    - ./**/__pycache__/**
+    - ./**/*_cache/**

@@ -2,9 +2,11 @@
 
 Compare a USD payment ledger with a settlement export. The report identifies payment references that are missing, unexpected or paid at a different amount. Refunds have negative amounts. Every difference is settlement minus ledger.
 
+The independently versioned `0.2.0` release is qualified with Actions Runtime `1.4.0`, RCC `18.20.0` and Actions Core `1.1.2`.
+
 ## Try the sample
 
-On a Linux workstation with Actions Runtime 1.2.0, copy this directory into a clean project and run the command below from the copy. The Runtime prepares Python through RCC. The first run needs access to the tool and Python package sources.
+With Actions Runtime 1.4.0, RCC 18.20.0 and Actions Core 1.1.2, copy this directory into a clean project and run the command below from the copy. The Runtime prepares Python through RCC. The first run needs access to the tool and Python package sources.
 
 ```sh
 action-server start --address 127.0.0.1
@@ -32,7 +34,10 @@ To adopt another bank's column names, change the header in `reconciliation.py`, 
 
 ```sh
 action-server devenv task test
+action-server devenv task lint
 ```
+
+`lint` runs the pinned Ruff from `rcc.dev-dependencies`, which only the local development environment installs; `prettify` applies `ruff format` when you want it. Runtime 1.4.0's managed deployment compiler rejects development dependencies, so this manifest targets local and catalog use.
 
 `settlement_actions.py` owns the MCP interface. `reconciliation.py` owns validation, decimal-to-cent conversion and comparison. `report.html` owns the interactive view. Reopen the Runtime after changing action signatures.
 

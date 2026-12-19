@@ -4,4 +4,4 @@ rcc:
   package-managers: {conda: uv-runtime, pypi: uv}
   dependencies:
     - python=3.12.12
-    - pip: [PyYAML==6.0.4, packaging==26.4]
+    - pip: [PyYAML==6.0.5, packaging==26.4]

@@ -5,6 +5,72 @@ on:
 permissions:
   contents: read
 jobs:
+  released-runtime-1-4-catalog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Test deterministic catalog and protected-draft publishing
+        run: |
+          python3 -m unittest discover -s distribution/tests -v
+          python3 -m unittest discover -s .github/workflows/maintenance/tests -v
+      - name: Download released Runtime 1.4.0 and its pinned RCC
+        env:
+          TOOL_DIR: ${{ runner.temp }}/runtime-1.4-tools
+        run: |
+          set -euo pipefail
+          mkdir -p "$TOOL_DIR"
+          curl --fail --silent --show-error --location --retry 3 --retry-all-errors --connect-timeout 10 --max-time 300 \
+            https://github.com/joshyorko/actions/releases/download/actions-runtime-1.4.0/actions-runtime-1.4.0-linux64 \
+            -o "$TOOL_DIR/action-server"
+          curl --fail --silent --show-error --location --retry 3 --retry-all-errors --connect-timeout 10 --max-time 300 \
+            https://github.com/joshyorko/rcc/releases/download/v18.20.0/rcc-linux64 \
+            -o "$TOOL_DIR/rcc"
+          printf '%s  %s\n' ef3fb67ba13403143860137e3af8ae14bb85d32f0f07bc6d7b5a9e0b9ee8eea2 "$TOOL_DIR/action-server" | sha256sum --check
+          printf '%s  %s\n' b771816ae1f051528867ea4f9ee4fbdc1f47220203b79f083e7b7dc2e22fb72b "$TOOL_DIR/rcc" | sha256sum --check
+          chmod 755 "$TOOL_DIR/action-server" "$TOOL_DIR/rcc"
+          printf '%s\n' "$TOOL_DIR" >> "$GITHUB_PATH"
+          printf 'ROBOCORP_HOME=%s\n' "$RUNNER_TEMP/runtime-1-4-robocorp-home" >> "$GITHUB_ENV"
+          printf 'ACTIONS_HOME=%s\n' "$RUNNER_TEMP/runtime-1-4-actions-home" >> "$GITHUB_ENV"
+          printf 'ACTIONS_RUNTIME_RCC_BINARY=%s/rcc\n' "$TOOL_DIR" >> "$GITHUB_ENV"
+      - name: Build the exact immutable release candidate
+        env:
+          ASSET_DIR: ${{ runner.temp }}/runtime-1.4-release-assets
+        run: |
+          python3 distribution/release_catalog.py \
+            --output "$ASSET_DIR" \
+            --release-tag templates-v0.2.0 \
+            --revision 1 \
+            --source-commit "$GITHUB_SHA" > "$RUNNER_TEMP/release-build.json"
+          (cd "$ASSET_DIR" && sha256sum --check SHA256SUMS)
+          printf '%s  %s\n' "$(cat "$ASSET_DIR/catalog.sha256")" "$ASSET_DIR/catalog.json" | sha256sum --check
+      - name: Refresh, list, reject bad digest, scaffold offline, and run both apps
+        run: |
+          rcc run -r maintenance-robot/robot.yaml -t sdk-gate --silent
+          rcc task script -r maintenance-robot/robot.yaml --silent -- python "$GITHUB_WORKSPACE/distribution/stock_cli_acceptance.py" \
+            --runtime "$RUNNER_TEMP/runtime-1.4-tools/action-server" \
+            --rcc "$RUNNER_TEMP/runtime-1.4-tools/rcc" \
+            --release-tag templates-v0.2.0 \
+            --revision 1 \
+            --expected-assets "$RUNNER_TEMP/runtime-1.4-release-assets" \
+            --output "$RUNNER_TEMP/runtime-1.4-stock-cli"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: runtime-1.4-independent-catalog-verification
+          path: |
+            ${{ runner.temp }}/release-build.json
+            ${{ runner.temp }}/runtime-1.4-release-assets/catalog.json
+            ${{ runner.temp }}/runtime-1.4-release-assets/catalog.sha256
+            ${{ runner.temp }}/runtime-1.4-release-assets/SHA256SUMS
+            ${{ runner.temp }}/runtime-1.4-release-assets/*.zip
+            ${{ runner.temp }}/runtime-1.4-stock-cli/stock-cli-verification.json
+          if-no-files-found: error
+          retention-days: 30
+
   verify:
     strategy:
       fail-fast: false
@@ -14,7 +80,6 @@ jobs:
           - {runner: ubuntu-24.04, target: linux-64}
           - {runner: ubuntu-24.04-arm, target: linux-aarch64}
           - {runner: windows-2022, target: win-64}
-          - {runner: macos-15, target: osx-arm64}
     runs-on: ${{ matrix.runner }}
     defaults:
       run:

@@ -28,7 +28,13 @@ class ImportReport(BaseModel):
     exceptions: list[RowException]
 
 
-@tool(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
+@tool(
+    title="Check a CSV before import",
+    read_only_hint=True,
+    destructive_hint=False,
+    idempotent_hint=True,
+    open_world_hint=False,
+)
 def check_import(batch: ImportRequest | None = None) -> ImportReport:
     """Identify rows to repair before loading a CSV. Omit the batch for a synthetic example.
 

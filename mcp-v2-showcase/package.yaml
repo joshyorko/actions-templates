@@ -4,17 +4,20 @@ name: MCP v2 Showcase
 description: A local example of Action Server's stateless core MCP protocol.
 version: 0.0.1
 
-dependencies:
-  conda-forge:
-    - python=3.12.16
-    - uv=0.8.24
-  pypi:
-    - actions-core=1.1.1
-
-dev-dependencies:
-  conda-forge:
-    - pytest=8.4.2
-    - ruff=0.14.14
+dependencies: rcc-provider-plan-v1
+rcc:
+  schema-version: 1
+  package-managers: {conda: rattler, pypi: uv}
+  channels: [conda-forge]
+  dependencies:
+    conda-forge:
+      - python=3.12.16
+    pypi:
+      - actions-core==1.1.2
+  dev-dependencies:
+    conda-forge:
+      - pytest=8.4.2
+      - ruff=0.14.14
 
 dev-tasks:
   test: python -m pytest tests

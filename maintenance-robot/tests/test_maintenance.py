@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from indexes import PLATFORMS, same_family, wheel_platforms
-from maintain import attach_receipts, discover, plan, publish_stage
+from maintain import POLICY, attach_receipts, discover, plan, publish_stage
 from manifests import pins, patched
 
 
@@ -104,6 +104,19 @@ rcc:
             self.assertIn(("python", source), [(p.package, p.source) for p in items])
             self.assertIn(("actions-core", "pypi"), [(p.package, p.source) for p in items])
 
+    def test_every_live_action_manifest_uses_guarded_shorthand(self):
+        root = Path(__file__).resolve().parents[2]
+        for name in discover(root):
+            if not name.endswith("package.yaml"):
+                continue
+            with self.subTest(manifest=name):
+                text = (root / name).read_text()
+                self.assertIn("dependencies: rcc-provider-plan-v1\n", text)
+                self.assertIn("  package-managers: {conda: ", text)
+                self.assertNotIn("  layers:", text)
+                self.assertNotIn("\ndev-dependencies:", text)
+                self.assertTrue(all(p.operator in ("=", "==") for p in pins(text)))
+
     def test_guard_ambiguous_and_unowned_sources(self):
         for text in [EXAMPLE + "dependencies: {}\n", EXAMPLE.replace("requests>=2.31.0", "actions-core=1.1.1"),
                      EXAMPLE.replace("conda-forge:", "custom:"), EXAMPLE.replace("python=3.12.12", "&p python=3.12.12")]:
@@ -162,7 +175,7 @@ rcc:
             report, _ = plan(root, None, "actions-core", index)
             digests = report["manifests"]["basic/package.yaml"]
             files = []
-            for target in PLATFORMS:
+            for target in POLICY["platforms"]:
                 receipt = root / (target + ".json")
                 files.append(receipt)
                 row = {"manifest": "basic/package.yaml", "status": "passed",

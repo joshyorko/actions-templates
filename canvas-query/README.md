@@ -51,9 +51,9 @@ handle in the shared fixture is not an access grant, so this template neither
 creates a fake handle nor reports a simulated artifact status. See
 `acceptance-gates.json` for the recorded contract gap and release gate.
 
-The project declares `actions-core=1.1.1`, which supports
-the public `meta` decorator arguments used here. An independent clean install
-verified the published wheel's public metadata API with an external Actions CLI
+The project declares `actions-core==1.1.2`, whose released source retains
+the public `meta` decorator arguments used here. An earlier independent clean
+install verified the Core 1.1.1 wheel's public metadata API with an external Actions CLI
 consumer. This template's Runtime/browser gate remains separate and must bind
 the managed worker's installed Core modules to the published-wheel receipt;
 the source-based acceptance path does not establish that consumer path or a
