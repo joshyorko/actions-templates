@@ -1,0 +1,102 @@
+name: Prepare gated template release draft
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: New immutable templates-vMAJOR.MINOR.PATCH tag
+        required: true
+        default: templates-v0.2.0
+        type: string
+      revision:
+        description: Positive monotonic Runtime catalog revision
+        required: true
+        default: 1
+        type: number
+
+permissions:
+  contents: read
+concurrency:
+  group: template-release-${{ inputs.release_tag }}
+  cancel-in-progress: false
+
+jobs:
+  prepare-draft:
+    if: github.repository == 'joshyorko/actions-templates' && github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    environment:
+      name: templates-release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Test release generation and safe draft retry
+        run: |
+          python3 -m unittest discover -s distribution/tests -v
+          python3 -m unittest discover -s .github/workflows/maintenance/tests -v
+      - name: Download released Runtime 1.4.0 and pinned RCC
+        env:
+          TOOL_DIR: ${{ runner.temp }}/runtime-1-4-tools
+        run: |
+          set -euo pipefail
+          mkdir -p "$TOOL_DIR"
+          curl --fail --silent --show-error --location --retry 3 --retry-all-errors --connect-timeout 10 --max-time 300 \
+            https://github.com/joshyorko/actions/releases/download/actions-runtime-1.4.0/actions-runtime-1.4.0-linux64 \
+            -o "$TOOL_DIR/action-server"
+          curl --fail --silent --show-error --location --retry 3 --retry-all-errors --connect-timeout 10 --max-time 300 \
+            https://github.com/joshyorko/rcc/releases/download/v18.20.0/rcc-linux64 \
+            -o "$TOOL_DIR/rcc"
+          printf '%s  %s\n' ef3fb67ba13403143860137e3af8ae14bb85d32f0f07bc6d7b5a9e0b9ee8eea2 "$TOOL_DIR/action-server" | sha256sum --check
+          printf '%s  %s\n' b771816ae1f051528867ea4f9ee4fbdc1f47220203b79f083e7b7dc2e22fb72b "$TOOL_DIR/rcc" | sha256sum --check
+          chmod 755 "$TOOL_DIR/action-server" "$TOOL_DIR/rcc"
+          printf '%s\n' "$TOOL_DIR" >> "$GITHUB_PATH"
+          printf 'ROBOCORP_HOME=%s\n' "$RUNNER_TEMP/release-robocorp-home" >> "$GITHUB_ENV"
+          printf 'ACTIONS_HOME=%s\n' "$RUNNER_TEMP/release-actions-home" >> "$GITHUB_ENV"
+          printf 'ACTIONS_RUNTIME_RCC_BINARY=%s/rcc\n' "$TOOL_DIR" >> "$GITHUB_ENV"
+      - name: Build immutable candidate assets
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          CATALOG_REVISION: ${{ inputs.revision }}
+          ASSET_DIR: ${{ runner.temp }}/template-release-assets
+        run: |
+          python3 distribution/release_catalog.py \
+            --output "$ASSET_DIR" \
+            --release-tag "$RELEASE_TAG" \
+            --revision "$CATALOG_REVISION" \
+            --source-commit "$GITHUB_SHA" > "$RUNNER_TEMP/release-build.json"
+          (cd "$ASSET_DIR" && sha256sum --check SHA256SUMS)
+          printf '%s  %s\n' "$(cat "$ASSET_DIR/catalog.sha256")" "$ASSET_DIR/catalog.json" | sha256sum --check
+      - name: Verify with the unmodified stock Runtime 1.4.0 CLI
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          CATALOG_REVISION: ${{ inputs.revision }}
+        run: |
+          rcc run -r maintenance-robot/robot.yaml -t sdk-gate --silent
+          rcc task script -r maintenance-robot/robot.yaml --silent -- python "$GITHUB_WORKSPACE/distribution/stock_cli_acceptance.py" \
+            --runtime "$RUNNER_TEMP/runtime-1-4-tools/action-server" \
+            --rcc "$RUNNER_TEMP/runtime-1-4-tools/rcc" \
+            --release-tag "$RELEASE_TAG" \
+            --revision "$CATALOG_REVISION" \
+            --expected-assets "$RUNNER_TEMP/template-release-assets" \
+            --output "$RUNNER_TEMP/runtime-1-4-stock-cli"
+      - name: Create or safely resume the unpublished draft
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          python3 distribution/publish_draft.py \
+            --assets "$RUNNER_TEMP/template-release-assets" \
+            --tag "$RELEASE_TAG" \
+            --source-commit "$GITHUB_SHA" > "$RUNNER_TEMP/draft-release.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: template-release-draft-verification
+          path: |
+            ${{ runner.temp }}/release-build.json
+            ${{ runner.temp }}/draft-release.json
+            ${{ runner.temp }}/template-release-assets/*
+            ${{ runner.temp }}/runtime-1-4-stock-cli/stock-cli-verification.json
+          if-no-files-found: error
+          retention-days: 90

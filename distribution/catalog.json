@@ -1,10 +1,10 @@
 {
   "settlement-check": {
     "source": "review/prototype/settlement-check",
-    "version": "0.1.0",
-    "runtime": "1.2.0",
+    "version": "0.2.0",
+    "runtime": "1.4.0",
     "rcc": "18.20.0",
-    "core": "1.1.1",
+    "core": "1.1.2",
     "files": [
       ".cursor/skills/verify-settlement-check/SKILL.md",
       ".cursor/skills/verify-settlement-check/features/README.md",
@@ -23,10 +23,10 @@
   },
   "csv-import-preflight": {
     "source": "applications/csv-import-preflight",
-    "version": "0.1.0",
-    "runtime": "1.2.0",
+    "version": "0.2.0",
+    "runtime": "1.4.0",
     "rcc": "18.20.0",
-    "core": "1.1.1",
+    "core": "1.1.2",
     "files": [
       "README.md",
       "import_actions.py",

@@ -11,6 +11,7 @@ import subprocess
 import sys
 import time
 import urllib.request
+from urllib.parse import quote
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -74,9 +75,10 @@ def install(target):
 
 
 def verify_release_policy():
-    """Detect a platform release before testing or proposing a different SDK baseline."""
+    """Verify exact pinned releases without treating newer releases as failures."""
     for repo, tag, command in (("rcc", "v18.20.0", "rcc"), ("actions", "actions-runtime-1.2.0", "action-server")):
-        with urllib.request.urlopen(f"https://api.github.com/repos/joshyorko/{repo}/releases/latest", timeout=30) as stream:
+        url = f"https://api.github.com/repos/joshyorko/{repo}/releases/tags/{quote(tag, safe='')}"
+        with urllib.request.urlopen(url, timeout=30) as stream:
             release = json.load(stream)
         require(release["tag_name"] == tag, f"Review compatibility and tool pins for new {repo} release")
         assets = {a["name"]: a["digest"] for a in release["assets"]}

@@ -114,7 +114,7 @@ def main(packager, output):
                 require(Path(worker["CONDA_PREFIX"]).resolve().is_relative_to(temp), "Worker outside isolated state")
                 packages = inventory(worker["PYTHON_EXE"], temp, {**env, **worker})
                 core = packages["python_distributions"]["actions-core"]
-                require(core == "1.1.1", "Worker SDK differs from qualified pin")
+                require(core == "1.1.2", "Worker SDK differs from qualified pin")
                 workers[name] = {"core": core, "python": packages["python"]}
             require(len(workers) == 2, "Expected two distinct registered packages")
             report["workers"] = workers

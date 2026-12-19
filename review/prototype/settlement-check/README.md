@@ -2,9 +2,11 @@
 
 Compare a USD payment ledger with a settlement export. The report identifies payment references that are missing, unexpected or paid at a different amount. Refunds have negative amounts. Every difference is settlement minus ledger.
 
+The independently versioned `0.2.0` release is qualified with Actions Runtime `1.4.0`, RCC `18.20.0` and Actions Core `1.1.2`.
+
 ## Try the sample
 
-On a Linux workstation with Actions Runtime 1.2.0, copy this directory into a clean project and run the command below from the copy. The Runtime prepares Python through RCC. The first run needs access to the tool and Python package sources.
+With Actions Runtime 1.4.0, RCC 18.20.0 and Actions Core 1.1.2, copy this directory into a clean project and run the command below from the copy. The Runtime prepares Python through RCC. The first run needs access to the tool and Python package sources.
 
 ```sh
 action-server start --address 127.0.0.1
